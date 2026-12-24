@@ -429,6 +429,164 @@
   </div>
 </div>
 
+<style>
+  /* ===== Starlight Observatory / Kitchen / Quest Board (Hoshi systems) ===== */
+  .hoshiPanel{position:fixed;inset:0;z-index:80;display:none;
+    align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 30%,rgba(38,32,86,.72),rgba(10,8,34,.88));
+    backdrop-filter:blur(3px);font-family:system-ui,sans-serif}
+  .hoshiPanel.open{display:flex}
+  .hoshiCard{width:min(920px,94vw);max-height:92vh;overflow:auto;
+    background:linear-gradient(160deg,#1d1b4b,#2b2160 55%,#3b2566);
+    border:3px solid rgba(255,215,170,.85);border-radius:24px;
+    box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 0 60px rgba(120,100,255,.18);
+    color:#fdf6ff;padding:20px 24px 24px;position:relative}
+  .hoshiCard h2{margin:0 0 4px;font-size:27px;letter-spacing:.5px;
+    color:#ffe9b8;text-shadow:0 2px 14px rgba(255,190,90,.45)}
+  .hoshiCard .hoshiSub{margin:0 0 14px;color:#cfc4ff;font-size:14px;line-height:1.55}
+  .hoshiClose{position:absolute;top:14px;right:16px;width:38px;height:38px;
+    border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;
+    background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:800}
+  .hoshiClose:hover{background:rgba(255,150,190,.45);transform:rotate(90deg)}
+  .hoshiClose{transition:transform .25s,background .2s}
+  .hoshiTabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .hoshiTab{border:2px solid rgba(255,255,255,.55);cursor:pointer;
+    background:rgba(255,255,255,.1);color:#efe9ff;border-radius:999px;
+    padding:7px 16px;font:700 13px system-ui,sans-serif;transition:all .15s}
+  .hoshiTab:hover{background:rgba(255,215,170,.35)}
+  .hoshiTab.on{background:linear-gradient(135deg,#ffd7ec,#ffe9b8);color:#4a2c5a;
+    border-color:#fff;box-shadow:0 4px 16px rgba(255,190,120,.4)}
+  .hoshiGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+    gap:12px;margin-top:6px}
+  .hoshiCell{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);
+    border-radius:16px;padding:12px 14px;cursor:pointer;transition:all .15s;
+    position:relative;overflow:hidden}
+  .hoshiCell:hover{transform:translateY(-3px);border-color:#ffe9b8;
+    background:rgba(255,255,255,.15)}
+  .hoshiCell.done{border-color:#9be7c4;background:rgba(120,255,190,.12)}
+  .hoshiCell.locked{opacity:.55;cursor:default}
+  .hoshiCell.locked:hover{transform:none;border-color:rgba(255,255,255,.22)}
+  .hoshiCell .hcIcon{font-size:30px;line-height:1.1;display:block;margin-bottom:5px}
+  .hoshiCell .hcName{font-weight:800;font-size:15px;color:#fff3d6}
+  .hoshiCell .hcMeta{font-size:12px;color:#bfb3f2;margin-top:3px;line-height:1.5}
+  .hoshiCell .hcBadge{position:absolute;top:9px;right:10px;font-size:11px;
+    font-weight:800;padding:2px 8px;border-radius:999px;
+    background:rgba(255,215,170,.9);color:#5a3a10}
+  .hoshiCell .hcBadge.ok{background:#9be7c4;color:#14532d}
+  .hoshiBar{height:12px;border-radius:999px;background:rgba(255,255,255,.16);
+    overflow:hidden;margin:8px 0 4px;border:1px solid rgba(255,255,255,.3)}
+  .hoshiBar>i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,#ffb3d9,#ffe9b8,#9be7c4);
+    transition:width .5s ease}
+  .hoshiDetail{margin-top:16px;background:rgba(10,8,40,.55);
+    border:2px dashed rgba(255,215,170,.55);border-radius:16px;
+    padding:14px 18px;line-height:1.7;font-size:14.5px;color:#f3edff}
+  .hoshiDetail b{color:#ffe9b8}
+  .hoshiBtn{border:2px solid #fff;cursor:pointer;border-radius:999px;
+    padding:10px 22px;font:800 14px system-ui,sans-serif;color:#4a2c5a;
+    background:linear-gradient(135deg,#ffd7ec,#ffe9b8);
+    box-shadow:0 6px 20px rgba(255,180,140,.4);transition:all .15s}
+  .hoshiBtn:hover{transform:translateY(-2px) scale(1.03)}
+  .hoshiBtn:disabled{opacity:.45;cursor:default;transform:none}
+  .hoshiBtn.ghost{background:rgba(255,255,255,.12);color:#efe9ff;
+    border-color:rgba(255,255,255,.6);box-shadow:none}
+  .hoshiRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .hoshiStars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hoshiStars i{position:absolute;border-radius:50%;background:#fff;
+    animation:hoshiTwinkle 2.6s ease-in-out infinite}
+  @keyframes hoshiTwinkle{0%,100%{opacity:.25;transform:scale(.8)}
+    50%{opacity:1;transform:scale(1.25)}}
+  .hoshiSky{position:relative;height:210px;border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0b0930,#241a5e 70%,#3d2a72);
+    border:2px solid rgba(255,255,255,.3);margin-bottom:12px}
+  .hoshiSky canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hoshiMoon{position:absolute;top:16px;right:26px;font-size:44px;
+    filter:drop-shadow(0 0 18px rgba(255,240,190,.9));
+    animation:hoshiMoonFloat 5s ease-in-out infinite}
+  @keyframes hoshiMoonFloat{0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}}
+  .hoshiIng{display:inline-flex;align-items:center;gap:5px;margin:2px 4px 2px 0;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);
+    padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+  .hoshiIng.miss{opacity:.45;text-decoration:line-through}
+  .hoshiQuest{display:flex;gap:14px;align-items:flex-start;
+    background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);
+    border-radius:16px;padding:14px 16px;margin-bottom:11px;transition:all .15s}
+  .hoshiQuest:hover{border-color:#ffe9b8;background:rgba(255,255,255,.13)}
+  .hoshiQuest.done{border-color:#9be7c4;background:rgba(120,255,190,.1)}
+  .hoshiQuest .hqIcon{font-size:34px;line-height:1.15}
+  .hoshiQuest .hqBody{flex:1;line-height:1.6;font-size:14px;color:#efe9ff}
+  .hoshiQuest .hqTitle{font-weight:800;font-size:16px;color:#fff3d6}
+  .hoshiRank{font-size:12px;font-weight:900;letter-spacing:1px;
+    padding:2px 9px;border-radius:6px;background:#ffd76e;color:#5a3a10}
+  .hoshiRank.rB{background:#a8d8ff;color:#123a5a}
+  .hoshiRank.rC{background:#c9f2d8;color:#14532d}
+  .hoshiRank.rS{background:linear-gradient(135deg,#ffb3d9,#ffd76e);color:#6a1040}
+  .hoshiToastLine{margin-top:12px;min-height:22px;font-weight:700;
+    color:#ffe9b8;font-size:14.5px}
+  @media (max-width:640px){
+    .hoshiCard{padding:16px 14px 18px}
+    .hoshiCard h2{font-size:21px}
+    .hoshiGrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+    .hoshiSky{height:150px}
+  }
+</style>
+<div class="hoshiPanel" id="hoshiSkyPanel" role="dialog" aria-label="Starlight Observatory">
+  <div class="hoshiCard">
+    <div class="hoshiStars" id="hoshiSkyStars"></div>
+    <button class="hoshiClose" data-hoshi-close="hoshiSkyPanel" aria-label="Close">✕</button>
+    <h2 id="hoshiSkyTitle">🔭 Starlight Observatory</h2>
+    <p class="hoshiSub" id="hoshiSkySub"></p>
+    <div class="hoshiSky">
+      <canvas id="hoshiSkyCanvas" width="860" height="210"></canvas>
+      <div class="hoshiMoon">🌙</div>
+    </div>
+    <div class="hoshiBar"><i id="hoshiSkyBarFill" style="width:0%"></i></div>
+    <div id="hoshiSkyProgress" style="font-size:13px;color:#cfc4ff"></div>
+    <div class="hoshiTabs" id="hoshiSkyTabs"></div>
+    <div class="hoshiGrid" id="hoshiSkyGrid"></div>
+    <div class="hoshiDetail" id="hoshiSkyDetail"></div>
+    <div class="hoshiRow">
+      <button class="hoshiBtn" id="hoshiObserveBtn"></button>
+      <button class="hoshiBtn ghost" id="hoshiWishBtn"></button>
+    </div>
+    <div class="hoshiToastLine" id="hoshiSkyMsg"></div>
+  </div>
+</div>
+<div class="hoshiPanel" id="hoshiKitchenPanel" role="dialog" aria-label="Club Kitchen">
+  <div class="hoshiCard" style="background:linear-gradient(160deg,#4a1f3d,#6b2a4a 55%,#7a3a4a)">
+    <button class="hoshiClose" data-hoshi-close="hoshiKitchenPanel" aria-label="Close">✕</button>
+    <h2 id="hoshiKitchenTitle">🍳 Club Kitchen</h2>
+    <p class="hoshiSub" id="hoshiKitchenSub"></p>
+    <div id="hoshiPantry" style="line-height:2"></div>
+    <div class="hoshiBar"><i id="hoshiKitchenBarFill" style="width:0%"></i></div>
+    <div id="hoshiKitchenProgress" style="font-size:13px;color:#ffd9e8"></div>
+    <div class="hoshiTabs" id="hoshiKitchenTabs"></div>
+    <div class="hoshiGrid" id="hoshiKitchenGrid"></div>
+    <div class="hoshiDetail" id="hoshiKitchenDetail"></div>
+    <div class="hoshiRow">
+      <button class="hoshiBtn" id="hoshiCookBtn"></button>
+      <button class="hoshiBtn ghost" id="hoshiShopBtn"></button>
+    </div>
+    <div class="hoshiToastLine" id="hoshiKitchenMsg"></div>
+  </div>
+</div>
+<div class="hoshiPanel" id="hoshiQuestPanel" role="dialog" aria-label="Quest Board">
+  <div class="hoshiCard" style="background:linear-gradient(160deg,#173d2e,#1f5440 55%,#2a6b4a)">
+    <button class="hoshiClose" data-hoshi-close="hoshiQuestPanel" aria-label="Close">✕</button>
+    <h2 id="hoshiQuestTitle">📋 Valley Quest Board</h2>
+    <p class="hoshiSub" id="hoshiQuestSub"></p>
+    <div class="hoshiBar"><i id="hoshiQuestBarFill" style="width:0%"></i></div>
+    <div id="hoshiQuestProgress" style="font-size:13px;color:#c9f2d8"></div>
+    <div class="hoshiTabs" id="hoshiQuestTabs"></div>
+    <div id="hoshiQuestList" style="margin-top:6px"></div>
+    <div class="hoshiRow">
+      <button class="hoshiBtn" id="hoshiClaimBtn"></button>
+      <button class="hoshiBtn ghost" id="hoshiRefreshBtn"></button>
+    </div>
+    <div class="hoshiToastLine" id="hoshiQuestMsg"></div>
+  </div>
+</div>
 <script>
 "use strict";
 /* ================================================================
@@ -4861,6 +5019,946 @@ setInterval(()=>{
 cuteApplySeason(false);
 cuteRefreshLabels();
 requestAnimationFrame(cuteDrawParts);
+/* ============================================================
+   Hoshi systems: Starlight Observatory (H), Club Kitchen (U),
+   Valley Quest Board (V). Bilingual, zero external resources,
+   progress persisted in localStorage under one shared record.
+   ============================================================ */
+const HOSHI_KEY='aetherValeHoshiV1';
+const hoshiDefault=()=>({
+  observed:{}, wishes:0, wishDay:'', stardust:0,
+  pantry:{flour:3,egg:3,milk:2,sugar:2,berry:2,honey:1,tea:2,rice:2,
+    fish:1,herb:2,cocoa:1,cheese:1},
+  cooked:{}, served:0, coinsSpent:0,
+  quests:{}, claimed:{}, boardDay:'', boardSeed:1, fame:0
+});
+let hoshi=hoshiDefault();
+try{
+  const hoshiRaw=localStorage.getItem(HOSHI_KEY);
+  if(hoshiRaw){
+    const hoshiParsed=JSON.parse(hoshiRaw);
+    hoshi=Object.assign(hoshiDefault(),hoshiParsed);
+    hoshi.pantry=Object.assign(hoshiDefault().pantry,hoshiParsed.pantry||{});
+  }
+}catch(hoshiErr){ hoshi=hoshiDefault(); }
+function hoshiSave(){
+  try{ localStorage.setItem(HOSHI_KEY,JSON.stringify(hoshi)); }catch(e){}
+}
+function hoshiToday(){
+  const d=new Date();
+  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function hoshiSeeded(seed){
+  let s=seed>>>0||1;
+  return function(){
+    s=(s*1664525+1013904223)>>>0;
+    return s/4294967296;
+  };
+}
+function hoshiCoins(){
+  return (typeof player!=='undefined'&&player&&typeof player.coins==='number')
+    ? player.coins : 0;
+}
+function hoshiAddCoins(n){
+  if(typeof player!=='undefined'&&player&&typeof player.coins==='number'){
+    player.coins=Math.max(0,player.coins+n);
+    return true;
+  }
+  return false;
+}
+function hoshiHeal(n){
+  if(typeof player!=='undefined'&&player&&typeof player.hp==='number'){
+    const cap=(typeof player.maxHp==='number')?player.maxHp:player.hp+n;
+    player.hp=Math.min(cap,player.hp+n);
+    return true;
+  }
+  return false;
+}
+const HOSHI_CONSTELLATIONS=[
+  {id:'lyra',icon:'🎵',season:'summer',stars:5,coins:26,
+    en:'Lyra the Little Harp',zh:'小竖琴座',
+    loreEn:'Five bright notes hang over Emberbrook in midsummer; the club swears the brightest one hums in A major.',
+    loreZh:'盛夏时五颗亮星悬在余烬溪镇上空，部员们发誓最亮的那颗在哼 A 大调。'},
+  {id:'cygnus',icon:'🦢',season:'summer',stars:9,coins:34,
+    en:'Cygnus the Swan',zh:'天鹅座',
+    loreEn:'A swan gliding down the Milky Way, wings spread wide enough to shade the whole lake road.',
+    loreZh:'一只天鹅沿银河滑翔，展开的翅膀宽得能遮住整条湖畔小路。'},
+  {id:'aquila',icon:'🦅',season:'summer',stars:7,coins:30,
+    en:'Aquila the Eagle',zh:'天鹰座',
+    loreEn:'The eagle carries a single silver feather; find it and the night wind always blows at your back.',
+    loreZh:'天鹰衔着一根银羽；找到它，夜风永远顺着你的方向吹。'},
+  {id:'scorpius',icon:'🦂',season:'summer',stars:12,coins:42,
+    en:'Scorpius the Scorpion',zh:'天蝎座',
+    loreEn:'Its tail curls over the southern hills, guarding the last warm stones of the desert road.',
+    loreZh:'它的尾巴卷过南边山丘，守护着沙漠小路上最后几块暖石。'},
+  {id:'pegasus',icon:'🐴',season:'autumn',stars:8,coins:36,
+    en:'Pegasus the Winged Horse',zh:'飞马座',
+    loreEn:'Four stars make a great square saddle; on clear nights you can hear hooves on the roof tiles.',
+    loreZh:'四颗星组成大大的马鞍；晴夜里能听见屋瓦上有马蹄声。'},
+  {id:'andromeda',icon:'👸',season:'autumn',stars:8,coins:36,
+    en:'Andromeda the Princess',zh:'仙女座',
+    loreEn:'The princess points one hand toward a fuzzy island of light, the nearest city of stars.',
+    loreZh:'公主伸手指向一团朦胧的光岛，那是离我们最近的星之城。'},
+  {id:'perseus',icon:'⚔️',season:'autumn',stars:10,coins:40,
+    en:'Perseus the Hero',zh:'英仙座',
+    loreEn:'Every August the hero shakes his shield and a rain of tiny wishes falls over the valley.',
+    loreZh:'每年八月，英雄抖一抖盾牌，山谷上空便落下一场小小的愿望雨。'},
+  {id:'cassiopeia',icon:'👑',season:'autumn',stars:5,coins:28,
+    en:'Cassiopeia the Queen',zh:'仙后座',
+    loreEn:'A crooked W of a crown; the queen insists it is a ribbon and refuses to straighten it.',
+    loreZh:'一顶歪歪的 W 形王冠；女王坚持说那是蝴蝶结，拒绝扶正。'},
+  {id:'orion',icon:'🏹',season:'winter',stars:11,coins:44,
+    en:'Orion the Hunter',zh:'猎户座',
+    loreEn:'Three belt stars in a perfect row; winter travellers steer by them all the way home.',
+    loreZh:'腰带三颗星排得整整齐齐；冬夜的旅人靠它们一路导航回家。'},
+  {id:'taurus',icon:'🐂',season:'winter',stars:9,coins:36,
+    en:'Taurus the Bull',zh:'金牛座',
+    loreEn:'A V-shaped face with one red eye; the little cluster on its shoulder is a basket of sisters.',
+    loreZh:'V 形脸庞配一只红眼睛；肩头的小星团是一篮子姐妹。'},
+  {id:'gemini',icon:'👯',season:'winter',stars:10,coins:38,
+    en:'Gemini the Twins',zh:'双子座',
+    loreEn:'Two brothers who finish each other\u2019s sentences, much like a certain pair of club members.',
+    loreZh:'一对总能接住对方话茬的兄弟，像极了部里某两个人。'},
+  {id:'canis',icon:'🐶',season:'winter',stars:7,coins:32,
+    en:'Canis Major the Great Dog',zh:'大犬座',
+    loreEn:'Its nose is the brightest star of all; dogs in the valley bark at it in greeting.',
+    loreZh:'它的鼻尖是全天最亮的星；山谷里的狗会对着它打招呼。'},
+  {id:'leo',icon:'🦁',season:'spring',stars:9,coins:36,
+    en:'Leo the Lion',zh:'狮子座',
+    loreEn:'A backwards question mark for a mane; the lion naps through spring and wakes for picnics.',
+    loreZh:'鬃毛是个反写的问号；狮子整个春天都在打盹，野餐时才醒。'},
+  {id:'virgo',icon:'🌾',season:'spring',stars:11,coins:40,
+    en:'Virgo the Maiden',zh:'室女座',
+    loreEn:'She holds a sheaf of wheat so bright that farmers plant by her rising.',
+    loreZh:'她怀抱一束麦穗，亮得农夫们按她升起的日子播种。'},
+  {id:'bootes',icon:'🧑‍🌾',season:'spring',stars:8,coins:34,
+    en:'Bootes the Herdsman',zh:'牧夫座',
+    loreEn:'An orange lantern of a star leads his kite-shaped flock across the spring sky.',
+    loreZh:'一颗橙色灯笼星领着风筝形的羊群穿过春天的夜空。'},
+  {id:'ursa',icon:'🐻',season:'spring',stars:7,coins:30,
+    en:'Ursa Major the Great Bear',zh:'大熊座',
+    loreEn:'Seven stars, one ladle; every child in Emberbrook learns to point it out before tying shoes.',
+    loreZh:'七颗星一把勺；余烬溪镇的孩子先学会认它，才学会系鞋带。'},
+  {id:'corona',icon:'💎',season:'summer',stars:6,coins:30,
+    en:'Corona Borealis the Crown',zh:'北冕座',
+    loreEn:'A half-ring of jewels left on the sky\u2019s windowsill by someone in a hurry.',
+    loreZh:'半圈宝石落在天空的窗台上，像是有人匆匆遗落的。'},
+  {id:'hercules',icon:'💪',season:'summer',stars:10,coins:38,
+    en:'Hercules the Strongman',zh:'武仙座',
+    loreEn:'A keystone of four stars marks his belt; he has been holding up the sky and humming.',
+    loreZh:'四颗星的拱心石是他的腰带；他一直托着天，还哼着歌。'},
+  {id:'aries',icon:'🐏',season:'autumn',stars:4,coins:24,
+    en:'Aries the Ram',zh:'白羊座',
+    loreEn:'Small but first in line every spring; the ram always insists on leading the parade.',
+    loreZh:'个头虽小，春天总排第一个；这只公羊坚持要领队游行。'},
+  {id:'pisces',icon:'🐟',season:'autumn',stars:9,coins:34,
+    en:'Pisces the Fishes',zh:'双鱼座',
+    loreEn:'Two fish tied by a ribbon of faint stars, swimming in opposite directions forever.',
+    loreZh:'两条鱼被一条淡淡的星带系着，永远朝相反方向游。'},
+  {id:'auriga',icon:'🐐',season:'winter',stars:6,coins:32,
+    en:'Auriga the Charioteer',zh:'御夫座',
+    loreEn:'A pentagon with a goat on one shoulder; the goat has never once fallen off.',
+    loreZh:'五边形肩头站着一只山羊；这只羊从来没有掉下来过。'},
+  {id:'cancer',icon:'🦀',season:'spring',stars:5,coins:26,
+    en:'Cancer the Crab',zh:'巨蟹座',
+    loreEn:'Faint and shy, hiding a beehive of stars in the middle of its shell.',
+    loreZh:'暗淡又害羞，壳中间藏着一窝星星做的蜂巢。'},
+  {id:'draco',icon:'🐉',season:'spring',stars:13,coins:46,
+    en:'Draco the Dragon',zh:'天龙座',
+    loreEn:'A long ribbon of a dragon winding between the two bears, never quite asleep.',
+    loreZh:'一条长长的龙在两只熊之间蜿蜒，从未真正睡着。'},
+  {id:'phoenix',icon:'🔥',season:'autumn',stars:6,coins:34,
+    en:'Phoenix the Firebird',zh:'凤凰座',
+    loreEn:'Low on the southern horizon, it rises from its own ashes every single clear night.',
+    loreZh:'低低地贴在南方地平线上，每个晴夜都从灰烬中重生。'}
+];
+const HOSHI_SEASONS=['spring','summer','autumn','winter'];
+const HOSHI_SEASON_LABEL={
+  spring:['🌸 Spring','🌸 春'],summer:['☀️ Summer','☀️ 夏'],
+  autumn:['🍂 Autumn','🍂 秋'],winter:['❄️ Winter','❄️ 冬']
+};
+let hoshiSkySeason='all';
+let hoshiSkySel=null;
+function hoshiObservedCount(){
+  return HOSHI_CONSTELLATIONS.filter(c=>hoshi.observed[c.id]).length;
+}
+function hoshiSkyStars(){
+  const box=document.getElementById('hoshiSkyStars');
+  if(!box||box.childElementCount)return;
+  const rnd=hoshiSeeded(20261224);
+  for(let i=0;i<70;i++){
+    const s=document.createElement('i');
+    const size=2+rnd()*3;
+    s.style.left=(rnd()*100)+'%';
+    s.style.top=(rnd()*100)+'%';
+    s.style.width=size+'px';
+    s.style.height=size+'px';
+    s.style.animationDelay=(rnd()*2.6)+'s';
+    box.appendChild(s);
+  }
+}
+function hoshiDrawSky(){
+  const cv=document.getElementById('hoshiSkyCanvas');
+  if(!cv||!cv.getContext)return;
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  const rnd=hoshiSeeded(777);
+  for(let i=0;i<170;i++){
+    const x=rnd()*W,y=rnd()*H,r=rnd()*1.7+0.4;
+    ctx.globalAlpha=0.35+rnd()*0.65;
+    ctx.fillStyle=rnd()>0.85?'#ffe9b8':'#ffffff';
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const sel=HOSHI_CONSTELLATIONS.find(c=>c.id===hoshiSkySel);
+  if(sel){
+    const srnd=hoshiSeeded(sel.id.length*131+sel.stars*17);
+    const pts=[];
+    for(let i=0;i<sel.stars;i++){
+      pts.push([70+srnd()*(W-220),26+srnd()*(H-56)]);
+    }
+    pts.sort((a,b)=>a[0]-b[0]);
+    ctx.strokeStyle='rgba(255,215,150,.85)';
+    ctx.lineWidth=2;
+    ctx.setLineDash([6,5]);
+    ctx.beginPath();
+    pts.forEach((p,i)=>{ if(i===0)ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    pts.forEach(p=>{
+      ctx.fillStyle='#fff3d6';
+      ctx.shadowColor='#ffd76e';ctx.shadowBlur=14;
+      ctx.beginPath();ctx.arc(p[0],p[1],4.2,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;
+    });
+  }
+}
+function hoshiRenderSky(){
+  hoshiSkyStars();
+  const title=document.getElementById('hoshiSkyTitle');
+  const sub=document.getElementById('hoshiSkySub');
+  if(title)title.textContent=T('🔭 Starlight Observatory','🔭 星空天文台');
+  if(sub)sub.textContent=T(
+    'Chart all 24 constellations above Aether Vale. Observing one earns coins and stardust; make a wish once a day for a lucky surprise. Press H to open, Esc to close.',
+    '记录 Aether Vale 上空的全部 24 个星座。观测可得金币与星尘；每天许愿一次有幸运惊喜。按 H 打开，Esc 关闭。');
+  const done=hoshiObservedCount();
+  const total=HOSHI_CONSTELLATIONS.length;
+  const fill=document.getElementById('hoshiSkyBarFill');
+  if(fill)fill.style.width=Math.round(done/total*100)+'%';
+  const prog=document.getElementById('hoshiSkyProgress');
+  if(prog)prog.textContent=T(
+    'Observed '+done+' / '+total+' constellations · ✨ '+hoshi.stardust+' stardust · 🌠 '+hoshi.wishes+' wishes made',
+    '已观测 '+done+' / '+total+' 个星座 · ✨ 星尘 '+hoshi.stardust+' · 🌠 已许愿 '+hoshi.wishes+' 次');
+  const tabs=document.getElementById('hoshiSkyTabs');
+  if(tabs){
+    tabs.innerHTML='';
+    const mkTab=(key,label)=>{
+      const b=document.createElement('button');
+      b.className='hoshiTab'+(hoshiSkySeason===key?' on':'');
+      b.textContent=label;
+      b.onclick=()=>{hoshiSkySeason=key;hoshiRenderSky();};
+      tabs.appendChild(b);
+    };
+    mkTab('all',T('✨ All','✨ 全部'));
+    HOSHI_SEASONS.forEach(s=>mkTab(s,T(HOSHI_SEASON_LABEL[s][0],HOSHI_SEASON_LABEL[s][1])));
+  }
+  const grid=document.getElementById('hoshiSkyGrid');
+  if(grid){
+    grid.innerHTML='';
+    HOSHI_CONSTELLATIONS
+      .filter(c=>hoshiSkySeason==='all'||c.season===hoshiSkySeason)
+      .forEach(c=>{
+        const cell=document.createElement('div');
+        const isDone=!!hoshi.observed[c.id];
+        cell.className='hoshiCell'+(isDone?' done':'');
+        cell.innerHTML='<span class="hcBadge'+(isDone?' ok':'')+'">'
+          +(isDone?T('✓ Charted','✓ 已记录'):T('+'+c.coins+' 🪙','+'+c.coins+' 🪙'))
+          +'</span><span class="hcIcon">'+c.icon+'</span>'
+          +'<div class="hcName">'+T(c.en,c.zh)+'</div>'
+          +'<div class="hcMeta">'+T(HOSHI_SEASON_LABEL[c.season][0],HOSHI_SEASON_LABEL[c.season][1])
+          +' · ⭐ '+c.stars+T(' stars',' 颗星')+'</div>';
+        cell.onclick=()=>{hoshiSkySel=c.id;hoshiRenderSky();};
+        grid.appendChild(cell);
+      });
+  }
+  const detail=document.getElementById('hoshiSkyDetail');
+  const sel=HOSHI_CONSTELLATIONS.find(c=>c.id===hoshiSkySel);
+  if(detail){
+    if(sel){
+      detail.innerHTML='<b>'+sel.icon+' '+T(sel.en,sel.zh)+'</b> · '
+        +T(HOSHI_SEASON_LABEL[sel.season][0],HOSHI_SEASON_LABEL[sel.season][1])
+        +' · ⭐ '+sel.stars+'<br>'+T(sel.loreEn,sel.loreZh)
+        +(hoshi.observed[sel.id]
+          ? '<br>'+T('✓ Already charted in your atlas.','✓ 已记录在你的星图册中。')
+          : '<br>'+T('Reward: '+sel.coins+' coins + '+sel.stars+' stardust.',
+              '奖励：'+sel.coins+' 金币 + '+sel.stars+' 星尘。'));
+    }else{
+      detail.textContent=T('Pick a constellation card to preview its star pattern above.',
+        '点一张星座卡片，在上方预览它的星星连线。');
+    }
+  }
+  const ob=document.getElementById('hoshiObserveBtn');
+  if(ob){
+    ob.textContent=sel&&hoshi.observed[sel.id]
+      ? T('✓ Already observed','✓ 已观测')
+      : T('🔭 Observe selected','🔭 观测所选星座');
+    ob.disabled=!sel||!!hoshi.observed[sel.id];
+    ob.onclick=hoshiObserve;
+  }
+  const wb=document.getElementById('hoshiWishBtn');
+  if(wb){
+    const wishedToday=hoshi.wishDay===hoshiToday();
+    wb.textContent=wishedToday
+      ? T('🌠 Wish made today','🌠 今天已许愿')
+      : T('🌠 Make a wish','🌠 许个愿');
+    wb.disabled=wishedToday;
+    wb.onclick=hoshiWish;
+  }
+  hoshiDrawSky();
+}
+function hoshiSkyMsg(text){
+  const el=document.getElementById('hoshiSkyMsg');
+  if(el)el.textContent=text;
+}
+function hoshiObserve(){
+  const sel=HOSHI_CONSTELLATIONS.find(c=>c.id===hoshiSkySel);
+  if(!sel||hoshi.observed[sel.id])return;
+  hoshi.observed[sel.id]=hoshiToday();
+  hoshi.stardust+=sel.stars;
+  hoshiAddCoins(sel.coins);
+  hoshiSave();
+  hoshiRenderSky();
+  const done=hoshiObservedCount();
+  if(done===HOSHI_CONSTELLATIONS.length){
+    hoshiAddCoins(300);hoshiSave();
+    hoshiSkyMsg(T('🏆 Atlas complete! All 24 constellations charted, +300 bonus coins!',
+      '🏆 星图册集齐！24 个星座全部记录，奖励 +300 金币！'));
+    if(typeof showToast==='function')showToast(T('🏆 Star atlas complete!','🏆 星图册集齐！'));
+  }else{
+    hoshiSkyMsg(T('✨ Charted '+sel.en+'! +'+sel.coins+' coins, +'+sel.stars+' stardust. ('+done+'/24)',
+      '✨ 已记录'+sel.zh+'！+'+sel.coins+' 金币，+'+sel.stars+' 星尘。（'+done+'/24）'));
+  }
+}
+function hoshiWish(){
+  if(hoshi.wishDay===hoshiToday())return;
+  hoshi.wishDay=hoshiToday();
+  hoshi.wishes+=1;
+  const rnd=hoshiSeeded(Date.now()%2147483647);
+  const roll=rnd();
+  let msg='';
+  if(roll<0.4){
+    const gain=20+Math.floor(rnd()*40);
+    hoshiAddCoins(gain);
+    msg=T('🌠 A shooting star answers: +'+gain+' coins tumble into your pouch!',
+      '🌠 流星回应了你：+'+gain+' 金币滚进口袋！');
+  }else if(roll<0.7){
+    hoshiHeal(30);
+    msg=T('🌠 Starlight mends your scrapes: +30 health.',
+      '🌠 星光抚平了伤口：生命 +30。');
+  }else if(roll<0.9){
+    const gain=5+Math.floor(rnd()*10);
+    hoshi.stardust+=gain;
+    msg=T('🌠 You catch falling stardust in a jar: +'+gain+' stardust.',
+      '🌠 你用瓶子接住了落下的星尘：+'+gain+' 星尘。');
+  }else{
+    hoshiAddCoins(120);hoshi.stardust+=15;hoshiHeal(20);
+    msg=T('🌠✨ A rare double meteor! +120 coins, +15 stardust, +20 health!',
+      '🌠✨ 罕见的双子流星！+120 金币，+15 星尘，生命 +20！');
+  }
+  hoshiSave();
+  hoshiRenderSky();
+  hoshiSkyMsg(msg);
+}
+/* ---------- Club Kitchen (U) ---------- */
+const HOSHI_INGREDIENTS={
+  flour:{icon:'🌾',en:'Flour',zh:'面粉',price:6},
+  egg:{icon:'🥚',en:'Egg',zh:'鸡蛋',price:5},
+  milk:{icon:'🥛',en:'Milk',zh:'牛奶',price:7},
+  sugar:{icon:'🍬',en:'Sugar',zh:'砂糖',price:5},
+  berry:{icon:'🍓',en:'Berries',zh:'浆果',price:9},
+  honey:{icon:'🍯',en:'Honey',zh:'蜂蜜',price:12},
+  tea:{icon:'🍵',en:'Tea leaves',zh:'茶叶',price:8},
+  rice:{icon:'🍚',en:'Rice',zh:'大米',price:6},
+  fish:{icon:'🐟',en:'Lake fish',zh:'湖鱼',price:14},
+  herb:{icon:'🌿',en:'Herbs',zh:'香草',price:7},
+  cocoa:{icon:'🍫',en:'Cocoa',zh:'可可',price:11},
+  cheese:{icon:'🧀',en:'Cheese',zh:'奶酪',price:10}
+};
+const HOSHI_RECIPES=[
+  {id:'pancake',icon:'🥞',cat:'sweet',price:34,heal:18,
+    need:{flour:1,egg:1,milk:1},
+    en:'Honeycloud Pancakes',zh:'蜂蜜云朵松饼',
+    noteEn:'Stacked tall with a wobble; the club rates wobble height out of ten.',
+    noteZh:'叠得高高的还会晃；部员们给晃动幅度打分，满分十分。'},
+  {id:'shortcake',icon:'🍰',cat:'sweet',price:52,heal:24,
+    need:{flour:1,egg:1,sugar:1,berry:1},
+    en:'Strawberry Shortcake',zh:'草莓奶油蛋糕',
+    noteEn:'The official cake of after-school club time, by unanimous vote.',
+    noteZh:'放学后社团时间的官方蛋糕，全票通过。'},
+  {id:'pudding',icon:'🍮',cat:'sweet',price:44,heal:20,
+    need:{egg:2,milk:1,sugar:1},
+    en:'Caramel Custard Pudding',zh:'焦糖布丁',
+    noteEn:'Turn it out of the cup in one brave flip; applause is mandatory.',
+    noteZh:'勇敢地一下扣出杯子；鼓掌是必须的环节。'},
+  {id:'brownie',icon:'🍫',cat:'sweet',price:48,heal:22,
+    need:{flour:1,cocoa:1,egg:1,sugar:1},
+    en:'Midnight Cocoa Brownies',zh:'午夜可可布朗尼',
+    noteEn:'Dark, dense and best eaten while stargazing from the clubroom roof.',
+    noteZh:'浓郁扎实，最适合在部室屋顶看星星时吃。'},
+  {id:'parfait',icon:'🍨',cat:'sweet',price:56,heal:26,
+    need:{milk:1,berry:2,honey:1},
+    en:'Berry Honey Parfait',zh:'浆果蜂蜜芭菲',
+    noteEn:'Layers of cream, berries and a honey drizzle shaped like a treble clef.',
+    noteZh:'奶油、浆果层层叠加，蜂蜜淋成高音谱号的形状。'},
+  {id:'dorayaki',icon:'🥮',cat:'sweet',price:40,heal:18,
+    need:{flour:1,egg:1,honey:1},
+    en:'Honey Dorayaki',zh:'蜂蜜铜锣烧',
+    noteEn:'Two golden pancakes hugging a sweet filling; portable happiness.',
+    noteZh:'两片金黄饼皮抱住甜馅；可以揣进口袋的幸福。'},
+  {id:'omurice',icon:'🍳',cat:'meal',price:50,heal:34,
+    need:{rice:1,egg:2,herb:1},
+    en:'Fluffy Omurice',zh:'蓬松蛋包饭',
+    noteEn:'Write a message on top in sauce; spelling mistakes taste better.',
+    noteZh:'用酱汁在上面写字；写错的字反而更好吃。'},
+  {id:'grilledfish',icon:'🐟',cat:'meal',price:58,heal:38,
+    need:{fish:1,herb:1},
+    en:'Herb-Grilled Lake Fish',zh:'香草烤湖鱼',
+    noteEn:'Crisp skin, lemon-bright herbs, and not a single bone out of place.',
+    noteZh:'鱼皮酥脆，香草清亮，一根刺都不乱跑。'},
+  {id:'cheesetoast',icon:'🧀',cat:'meal',price:42,heal:26,
+    need:{flour:1,cheese:1,milk:1},
+    en:'Cheese Lava Toast',zh:'奶酪熔岩吐司',
+    noteEn:'Pull it apart slowly for the longest cheese string in club history.',
+    noteZh:'慢慢拉开，挑战社团史上最长的奶酪拉丝。'},
+  {id:'risotto',icon:'🍲',cat:'meal',price:62,heal:40,
+    need:{rice:1,cheese:1,herb:1,milk:1},
+    en:'Garden Herb Risotto',zh:'田园香草烩饭',
+    noteEn:'Stirred in slow circles while someone hums a waltz in three-four time.',
+    noteZh:'慢慢画圈搅拌，旁边有人哼着三拍子的华尔兹。'},
+  {id:'fishsoup',icon:'🍜',cat:'meal',price:64,heal:42,
+    need:{fish:1,herb:2,rice:1},
+    en:'Fisherfolk Soup',zh:'渔家暖汤',
+    noteEn:'The soup that thaws fingers after a dawn patrol on the lake.',
+    noteZh:'清晨湖上巡逻后，靠这碗汤暖回手指。'},
+  {id:'sandwich',icon:'🥪',cat:'meal',price:38,heal:24,
+    need:{flour:1,egg:1,cheese:1},
+    en:'Picnic Club Sandwich',zh:'野餐俱乐部三明治',
+    noteEn:'Cut into triangles, because triangles taste like holidays.',
+    noteZh:'切成三角形，因为三角形吃起来像假期。'},
+  {id:'teaset',icon:'🫖',cat:'drink',price:36,heal:16,
+    need:{tea:1,honey:1},
+    en:'Honey Afternoon Tea',zh:'蜂蜜下午茶',
+    noteEn:'Brewed strong, sweetened gently, poured with great ceremony.',
+    noteZh:'茶泡得浓，蜜加得轻，倒茶时仪式感拉满。'},
+  {id:'milktea',icon:'🧋',cat:'drink',price:44,heal:20,
+    need:{tea:1,milk:1,sugar:1},
+    en:'Clubroom Milk Tea',zh:'部室奶茶',
+    noteEn:'The fuel of every rehearsal; pearls optional, gossip mandatory.',
+    noteZh:'每次排练的燃料；珍珠可选，八卦必备。'},
+  {id:'berryfizz',icon:'🍹',cat:'drink',price:46,heal:18,
+    need:{berry:2,honey:1},
+    en:'Berry Sparkle Fizz',zh:'浆果气泡饮',
+    noteEn:'It fizzes in four-part harmony if you listen very closely.',
+    noteZh:'仔细听，它的气泡声是四部和声。'},
+  {id:'cocoa',icon:'☕',cat:'drink',price:42,heal:22,
+    need:{cocoa:1,milk:1,sugar:1},
+    en:'Marshmallow Cocoa',zh:'棉花糖可可',
+    noteEn:'A warm mug for cold hands after winter stargazing.',
+    noteZh:'冬夜看星星后，暖手的热可可。'},
+  {id:'matchalatte',icon:'🍵',cat:'drink',price:48,heal:24,
+    need:{tea:2,milk:1,honey:1},
+    en:'Matcha Honey Latte',zh:'抹茶蜂蜜拿铁',
+    noteEn:'Whisked into a green cloud; the foam heart is drawn freehand.',
+    noteZh:'打成一朵绿云；奶泡爱心是徒手画的。'},
+  {id:'feast',icon:'🍱',cat:'meal',price:120,heal:70,
+    need:{rice:1,fish:1,egg:1,herb:1,berry:1},
+    en:'Grand Valley Feast Box',zh:'山谷豪华便当',
+    noteEn:'Everything good in one box; opening it feels like a tiny festival.',
+    noteZh:'所有好东西装进一盒；打开它像一场小小的节日。'}
+];
+const HOSHI_CATS=[
+  ['all','✨ All','✨ 全部'],
+  ['sweet','🍰 Sweets','🍰 甜点'],
+  ['meal','🍳 Meals','🍳 主食'],
+  ['drink','🧋 Drinks','🧋 饮品']
+];
+let hoshiKitchenCat='all';
+let hoshiKitchenSel=null;
+function hoshiCanCook(recipe){
+  return Object.keys(recipe.need).every(k=>(hoshi.pantry[k]||0)>=recipe.need[k]);
+}
+function hoshiCookedCount(){
+  return HOSHI_RECIPES.filter(r=>hoshi.cooked[r.id]).length;
+}
+function hoshiRenderKitchen(){
+  const title=document.getElementById('hoshiKitchenTitle');
+  const sub=document.getElementById('hoshiKitchenSub');
+  if(title)title.textContent=T('🍳 Club Kitchen','🍳 部室厨房');
+  if(sub)sub.textContent=T(
+    'Cook 18 club recipes from pantry ingredients. Serving a dish earns coins and restores health. Restock the pantry with the shop button. Press U to open, Esc to close.',
+    '用储藏室食材做 18 道部室料理。上菜可得金币并回复生命，食材不够可一键补货。按 U 打开，Esc 关闭。');
+  const pantry=document.getElementById('hoshiPantry');
+  if(pantry){
+    pantry.innerHTML=Object.keys(HOSHI_INGREDIENTS).map(k=>{
+      const ing=HOSHI_INGREDIENTS[k];
+      const n=hoshi.pantry[k]||0;
+      return '<span class="hoshiIng'+(n===0?' miss':'')+'">'+ing.icon+' '
+        +T(ing.en,ing.zh)+' ×'+n+'</span>';
+    }).join('');
+  }
+  const done=hoshiCookedCount();
+  const fill=document.getElementById('hoshiKitchenBarFill');
+  if(fill)fill.style.width=Math.round(done/HOSHI_RECIPES.length*100)+'%';
+  const prog=document.getElementById('hoshiKitchenProgress');
+  if(prog)prog.textContent=T(
+    'Recipes mastered '+done+' / '+HOSHI_RECIPES.length
+      +' · 🍽️ '+hoshi.served+' dishes served · 🪙 '+hoshiCoins()+' coins in pouch',
+    '已掌握食谱 '+done+' / '+HOSHI_RECIPES.length
+      +' · 🍽️ 已上菜 '+hoshi.served+' 道 · 🪙 钱包 '+hoshiCoins()+' 金币');
+  const tabs=document.getElementById('hoshiKitchenTabs');
+  if(tabs){
+    tabs.innerHTML='';
+    HOSHI_CATS.forEach(([key,en,zh])=>{
+      const b=document.createElement('button');
+      b.className='hoshiTab'+(hoshiKitchenCat===key?' on':'');
+      b.textContent=T(en,zh);
+      b.onclick=()=>{hoshiKitchenCat=key;hoshiRenderKitchen();};
+      tabs.appendChild(b);
+    });
+  }
+  const grid=document.getElementById('hoshiKitchenGrid');
+  if(grid){
+    grid.innerHTML='';
+    HOSHI_RECIPES
+      .filter(r=>hoshiKitchenCat==='all'||r.cat===hoshiKitchenCat)
+      .forEach(r=>{
+        const cell=document.createElement('div');
+        const mastered=!!hoshi.cooked[r.id];
+        const can=hoshiCanCook(r);
+        cell.className='hoshiCell'+(mastered?' done':'')+(can?'':' locked');
+        cell.innerHTML='<span class="hcBadge'+(mastered?' ok':'')+'">'
+          +(mastered?T('✓ ×'+hoshi.cooked[r.id],'✓ ×'+hoshi.cooked[r.id])
+            :T(r.price+' 🪙',r.price+' 🪙'))
+          +'</span><span class="hcIcon">'+r.icon+'</span>'
+          +'<div class="hcName">'+T(r.en,r.zh)+'</div>'
+          +'<div class="hcMeta">'+Object.keys(r.need).map(k=>
+              HOSHI_INGREDIENTS[k].icon+'×'+r.need[k]).join(' ')
+          +' · ❤️+'+r.heal+'</div>';
+        cell.onclick=()=>{hoshiKitchenSel=r.id;hoshiRenderKitchen();};
+        grid.appendChild(cell);
+      });
+  }
+  const detail=document.getElementById('hoshiKitchenDetail');
+  const sel=HOSHI_RECIPES.find(r=>r.id===hoshiKitchenSel);
+  if(detail){
+    if(sel){
+      detail.innerHTML='<b>'+sel.icon+' '+T(sel.en,sel.zh)+'</b><br>'
+        +T(sel.noteEn,sel.noteZh)+'<br>'
+        +Object.keys(sel.need).map(k=>{
+          const ing=HOSHI_INGREDIENTS[k];
+          const have=hoshi.pantry[k]||0;
+          return '<span class="hoshiIng'+(have>=sel.need[k]?'':' miss')+'">'
+            +ing.icon+' '+T(ing.en,ing.zh)+' '+have+'/'+sel.need[k]+'</span>';
+        }).join('')
+        +'<br>'+T('Serve for '+sel.price+' coins and +'+sel.heal+' health.',
+            '上菜得 '+sel.price+' 金币，生命 +'+sel.heal+'。');
+    }else{
+      detail.textContent=T('Pick a recipe card to see its ingredients.',
+        '点一张食谱卡片查看所需食材。');
+    }
+  }
+  const cb=document.getElementById('hoshiCookBtn');
+  if(cb){
+    cb.textContent=T('🍳 Cook & serve','🍳 做菜上菜');
+    cb.disabled=!sel||!hoshiCanCook(sel);
+    cb.onclick=hoshiCook;
+  }
+  const sb=document.getElementById('hoshiShopBtn');
+  if(sb){
+    sb.textContent=T('🛒 Restock pantry (60 🪙)','🛒 补货储藏室（60 🪙）');
+    sb.disabled=hoshiCoins()<60;
+    sb.onclick=hoshiRestock;
+  }
+}
+function hoshiKitchenMsg(text){
+  const el=document.getElementById('hoshiKitchenMsg');
+  if(el)el.textContent=text;
+}
+function hoshiCook(){
+  const sel=HOSHI_RECIPES.find(r=>r.id===hoshiKitchenSel);
+  if(!sel||!hoshiCanCook(sel))return;
+  Object.keys(sel.need).forEach(k=>{hoshi.pantry[k]-=sel.need[k];});
+  const firstTime=!hoshi.cooked[sel.id];
+  hoshi.cooked[sel.id]=(hoshi.cooked[sel.id]||0)+1;
+  hoshi.served+=1;
+  const bonus=firstTime?15:0;
+  hoshiAddCoins(sel.price+bonus);
+  hoshiHeal(sel.heal);
+  hoshiSave();
+  hoshiRenderKitchen();
+  if(firstTime&&hoshiCookedCount()===HOSHI_RECIPES.length){
+    hoshiAddCoins(250);hoshiSave();hoshiRenderKitchen();
+    hoshiKitchenMsg(T('🏆 Master chef! All 18 recipes mastered, +250 bonus coins!',
+      '🏆 特级厨师！18 道食谱全部掌握，奖励 +250 金币！'));
+    if(typeof showToast==='function')showToast(T('🏆 Master chef!','🏆 特级厨师！'));
+  }else{
+    hoshiKitchenMsg(T('🍽️ Served '+sel.en+'! +'+(sel.price+bonus)+' coins, +'+sel.heal+' health.'
+        +(firstTime?' New recipe mastered!':''),
+      '🍽️ '+sel.zh+'上菜！+'+(sel.price+bonus)+' 金币，生命 +'+sel.heal+'。'
+        +(firstTime?' 新食谱掌握！':'')));
+  }
+}
+function hoshiRestock(){
+  if(hoshiCoins()<60)return;
+  hoshiAddCoins(-60);
+  hoshi.coinsSpent+=60;
+  Object.keys(HOSHI_INGREDIENTS).forEach(k=>{
+    hoshi.pantry[k]=(hoshi.pantry[k]||0)+2;
+  });
+  hoshi.pantry.berry+=1;
+  hoshi.pantry.egg+=1;
+  hoshiSave();
+  hoshiRenderKitchen();
+  hoshiKitchenMsg(T('🛒 Pantry restocked: +2 of everything, extra berries and eggs!',
+    '🛒 补货完成：每种食材 +2，浆果和鸡蛋再多 +1！'));
+}
+/* ---------- Valley Quest Board (V) ---------- */
+const HOSHI_QUEST_POOL=[
+  {id:'q01',icon:'🌟',rank:'C',coins:30,check:'observe1',
+    en:'Chart one constellation',zh:'记录 1 个星座',
+    descEn:'Visit the observatory (H) and chart any constellation.',
+    descZh:'打开天文台（H），记录任意 1 个星座。'},
+  {id:'q02',icon:'🔭',rank:'B',coins:70,check:'observe4',
+    en:'Chart four constellations',zh:'记录 4 个星座',
+    descEn:'Fill a whole page of the star atlas.',
+    descZh:'把星图册填满一整页。'},
+  {id:'q03',icon:'🌠',rank:'C',coins:25,check:'wish1',
+    en:'Make a wish',zh:'许一个愿',
+    descEn:'Wish upon a shooting star at the observatory.',
+    descZh:'在天文台对着流星许个愿。'},
+  {id:'q04',icon:'✨',rank:'B',coins:80,check:'stardust40',
+    en:'Gather 40 stardust',zh:'收集 40 星尘',
+    descEn:'Stardust drifts down whenever you chart the sky.',
+    descZh:'记录星空时，星尘会轻轻飘落。'},
+  {id:'q05',icon:'🍰',rank:'C',coins:35,check:'cook1',
+    en:'Serve one dish',zh:'上菜 1 道',
+    descEn:'Cook anything in the club kitchen (U) and serve it warm.',
+    descZh:'在部室厨房（U）做任意一道菜，趁热上桌。'},
+  {id:'q06',icon:'🍳',rank:'B',coins:90,check:'cook5',
+    en:'Serve five dishes',zh:'上菜 5 道',
+    descEn:'The lunch rush waits for no one.',
+    descZh:'午餐高峰不等人。'},
+  {id:'q07',icon:'📖',rank:'A',coins:160,check:'recipes8',
+    en:'Master eight recipes',zh:'掌握 8 道食谱',
+    descEn:'Half the cookbook, memorised by heart and stomach.',
+    descZh:'半本食谱，记在心里也记在胃里。'},
+  {id:'q08',icon:'🛒',rank:'C',coins:20,check:'restock1',
+    en:'Restock the pantry',zh:'给储藏室补货',
+    descEn:'A tidy pantry is a happy kitchen.',
+    descZh:'储藏室整齐，厨房就开心。'},
+  {id:'q09',icon:'🪙',rank:'B',coins:60,check:'coins300',
+    en:'Hold 300 coins',zh:'钱包达到 300 金币',
+    descEn:'Save up for something shiny at the market.',
+    descZh:'为集市上闪亮的东西攒钱。'},
+  {id:'q10',icon:'💎',rank:'A',coins:180,check:'coins800',
+    en:'Hold 800 coins',zh:'钱包达到 800 金币',
+    descEn:'The valley\u2019s most reliable saver.',
+    descZh:'山谷里最可靠的攒钱小能手。'},
+  {id:'q11',icon:'🎸',rank:'B',coins:75,check:'observe8',
+    en:'Chart eight constellations',zh:'记录 8 个星座',
+    descEn:'Two pages of the atlas, filled with tiny drawings.',
+    descZh:'星图册两页，画满小小的插图。'},
+  {id:'q12',icon:'🌌',rank:'S',coins:320,check:'observe16',
+    en:'Chart sixteen constellations',zh:'记录 16 个星座',
+    descEn:'Most of the sky above the valley, named and known.',
+    descZh:'山谷上空的大半片星空，都有了名字。'},
+  {id:'q13',icon:'🏆',rank:'S',coins:500,check:'observe24',
+    en:'Complete the star atlas',zh:'集齐全部星图',
+    descEn:'Every constellation above Aether Vale, charted by your hand.',
+    descZh:'Aether Vale 上空的每个星座，都由你亲手记录。'},
+  {id:'q14',icon:'👩‍🍳',rank:'S',coins:450,check:'recipes18',
+    en:'Master every recipe',zh:'掌握全部食谱',
+    descEn:'The whole cookbook, from pancakes to the grand feast box.',
+    descZh:'整本食谱，从松饼到豪华便当。'},
+  {id:'q15',icon:'🍽️',rank:'A',coins:150,check:'serve15',
+    en:'Serve fifteen dishes',zh:'上菜 15 道',
+    descEn:'Regulars now ask for you by name.',
+    descZh:'熟客们开始点名要你做的菜。'},
+  {id:'q16',icon:'🌙',rank:'B',coins:85,check:'wish5',
+    en:'Make five wishes',zh:'许愿 5 次',
+    descEn:'One wish a day keeps the gloom away.',
+    descZh:'每天一个愿望，烦恼靠边站。'},
+  {id:'q17',icon:'⭐',rank:'A',coins:170,check:'stardust120',
+    en:'Gather 120 stardust',zh:'收集 120 星尘',
+    descEn:'Enough to sprinkle over the whole clubroom.',
+    descZh:'多得可以撒满整个部室。'},
+  {id:'q18',icon:'🧺',rank:'C',coins:40,check:'pantry20',
+    en:'Stock 20 ingredients',zh:'储藏 20 份食材',
+    descEn:'Count every egg twice; the pantry ledger must balance.',
+    descZh:'每个鸡蛋数两遍；储藏账本必须对平。'},
+  {id:'q19',icon:'🎉',rank:'B',coins:95,check:'fame3',
+    en:'Earn 3 fame',zh:'获得 3 点声望',
+    descEn:'Claim finished quests to spread your good name.',
+    descZh:'领取已完成的委托，让好名声传开。'},
+  {id:'q20',icon:'👑',rank:'S',coins:600,check:'fame10',
+    en:'Earn 10 fame',zh:'获得 10 点声望',
+    descEn:'A living legend of the valley noticeboard.',
+    descZh:'山谷公告栏上的活传奇。'}
+];
+function hoshiQuestProgress(check){
+  const pantryTotal=Object.values(hoshi.pantry).reduce((a,b)=>a+(b||0),0);
+  switch(check){
+    case 'observe1': return [hoshiObservedCount(),1];
+    case 'observe4': return [hoshiObservedCount(),4];
+    case 'observe8': return [hoshiObservedCount(),8];
+    case 'observe16': return [hoshiObservedCount(),16];
+    case 'observe24': return [hoshiObservedCount(),24];
+    case 'wish1': return [hoshi.wishes,1];
+    case 'wish5': return [hoshi.wishes,5];
+    case 'stardust40': return [hoshi.stardust,40];
+    case 'stardust120': return [hoshi.stardust,120];
+    case 'cook1': return [hoshi.served,1];
+    case 'cook5': return [hoshi.served,5];
+    case 'serve15': return [hoshi.served,15];
+    case 'recipes8': return [hoshiCookedCount(),8];
+    case 'recipes18': return [hoshiCookedCount(),18];
+    case 'restock1': return [hoshi.coinsSpent>0?1:0,1];
+    case 'coins300': return [hoshiCoins(),300];
+    case 'coins800': return [hoshiCoins(),800];
+    case 'pantry20': return [pantryTotal,20];
+    case 'fame3': return [hoshi.fame,3];
+    case 'fame10': return [hoshi.fame,10];
+    default: return [0,1];
+  }
+}
+let hoshiQuestFilter='all';
+function hoshiBoardQuests(){
+  const today=hoshiToday();
+  if(hoshi.boardDay!==today){
+    hoshi.boardDay=today;
+    hoshi.boardSeed=(hoshi.boardSeed*31+today.length*7+today.charCodeAt(today.length-1))>>>0;
+    hoshiSave();
+  }
+  const rnd=hoshiSeeded(hoshi.boardSeed||1);
+  const pool=HOSHI_QUEST_POOL.slice();
+  for(let i=pool.length-1;i>0;i--){
+    const j=Math.floor(rnd()*(i+1));
+    const tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;
+  }
+  const picked=pool.slice(0,6);
+  HOSHI_QUEST_POOL.forEach(q=>{
+    if(hoshi.claimed[q.id]&&!picked.includes(q))picked.push(q);
+  });
+  return picked;
+}
+function hoshiRenderQuests(){
+  const title=document.getElementById('hoshiQuestTitle');
+  const sub=document.getElementById('hoshiQuestSub');
+  if(title)title.textContent=T('📋 Valley Quest Board','📋 山谷委托板');
+  if(sub)sub.textContent=T(
+    'Six fresh commissions pin themselves to the board every day. Finish one, claim its coins and earn fame. Press V to open, Esc to close.',
+    '每天有六张新委托钉上公告板。完成委托领取金币并获得声望。按 V 打开，Esc 关闭。');
+  const claimedCount=Object.keys(hoshi.claimed).length;
+  const fill=document.getElementById('hoshiQuestBarFill');
+  if(fill)fill.style.width=Math.min(100,claimedCount*10)+'%';
+  const prog=document.getElementById('hoshiQuestProgress');
+  if(prog)prog.textContent=T(
+    '⭐ Fame '+hoshi.fame+' · 📋 '+claimedCount+' quests claimed · 🪙 '+hoshiCoins()+' coins',
+    '⭐ 声望 '+hoshi.fame+' · 📋 已领取 '+claimedCount+' 个委托 · 🪙 '+hoshiCoins()+' 金币');
+  const tabs=document.getElementById('hoshiQuestTabs');
+  if(tabs){
+    tabs.innerHTML='';
+    [['all','✨ All','✨ 全部'],['ready','🎁 Ready','🎁 可领取'],
+     ['doing','⏳ In progress','⏳ 进行中'],['done','✓ Claimed','✓ 已领取']]
+    .forEach(([key,en,zh])=>{
+      const b=document.createElement('button');
+      b.className='hoshiTab'+(hoshiQuestFilter===key?' on':'');
+      b.textContent=T(en,zh);
+      b.onclick=()=>{hoshiQuestFilter=key;hoshiRenderQuests();};
+      tabs.appendChild(b);
+    });
+  }
+  const list=document.getElementById('hoshiQuestList');
+  if(list){
+    list.innerHTML='';
+    hoshiBoardQuests().forEach(q=>{
+      const [cur,goal]=hoshiQuestProgress(q.check);
+      const ready=cur>=goal&&!hoshi.claimed[q.id];
+      const done=!!hoshi.claimed[q.id];
+      if(hoshiQuestFilter==='ready'&&!ready)return;
+      if(hoshiQuestFilter==='doing'&&(ready||done))return;
+      if(hoshiQuestFilter==='done'&&!done)return;
+      const row=document.createElement('div');
+      row.className='hoshiQuest'+(done?' done':'');
+      const pct=Math.min(100,Math.round(cur/goal*100));
+      row.innerHTML='<div class="hqIcon">'+q.icon+'</div>'
+        +'<div class="hqBody"><span class="hoshiRank r'+q.rank+'">'+q.rank+'</span> '
+        +'<span class="hqTitle">'+T(q.en,q.zh)+'</span> · '+q.coins+' 🪙<br>'
+        +T(q.descEn,q.descZh)
+        +'<div class="hoshiBar"><i style="width:'+pct+'%"></i></div>'
+        +Math.min(cur,goal)+' / '+goal
+        +(done?' · '+T('✓ Claimed','✓ 已领取')
+          :ready?' · '+T('🎁 Ready to claim!','🎁 可以领取！'):'')
+        +'</div>';
+      if(ready){
+        const btn=document.createElement('button');
+        btn.className='hoshiBtn';
+        btn.textContent=T('Claim','领取');
+        btn.onclick=()=>hoshiClaimQuest(q.id);
+        row.appendChild(btn);
+      }
+      list.appendChild(row);
+    });
+    if(!list.childElementCount){
+      list.innerHTML='<div class="hoshiDetail">'
+        +T('Nothing here yet — try another tab.','这里暂时空空的，换个页签看看。')
+        +'</div>';
+    }
+  }
+  const cb=document.getElementById('hoshiClaimBtn');
+  if(cb){
+    const readyCount=hoshiBoardQuests().filter(q=>{
+      const [cur,goal]=hoshiQuestProgress(q.check);
+      return cur>=goal&&!hoshi.claimed[q.id];
+    }).length;
+    cb.textContent=T('🎁 Claim all ready ('+readyCount+')','🎁 一键领取（'+readyCount+'）');
+    cb.disabled=readyCount===0;
+    cb.onclick=hoshiClaimAll;
+  }
+  const rb=document.getElementById('hoshiRefreshBtn');
+  if(rb){
+    rb.textContent=T('🔀 Shuffle board (30 🪙)','🔀 刷新委托板（30 🪙）');
+    rb.disabled=hoshiCoins()<30;
+    rb.onclick=hoshiShuffleBoard;
+  }
+}
+function hoshiQuestMsg(text){
+  const el=document.getElementById('hoshiQuestMsg');
+  if(el)el.textContent=text;
+}
+function hoshiClaimQuest(id){
+  const q=HOSHI_QUEST_POOL.find(x=>x.id===id);
+  if(!q||hoshi.claimed[id])return;
+  const [cur,goal]=hoshiQuestProgress(q.check);
+  if(cur<goal)return;
+  hoshi.claimed[id]=hoshiToday();
+  hoshi.fame+=1;
+  hoshiAddCoins(q.coins);
+  hoshiSave();
+  hoshiRenderQuests();
+  hoshiQuestMsg(T('🎉 Claimed "'+q.en+'": +'+q.coins+' coins, +1 fame!',
+    '🎉 已领取「'+q.zh+'」：+'+q.coins+' 金币，声望 +1！'));
+}
+function hoshiClaimAll(){
+  let total=0,count=0;
+  hoshiBoardQuests().forEach(q=>{
+    if(hoshi.claimed[q.id])return;
+    const [cur,goal]=hoshiQuestProgress(q.check);
+    if(cur>=goal){
+      hoshi.claimed[q.id]=hoshiToday();
+      hoshi.fame+=1;
+      total+=q.coins;
+      count+=1;
+    }
+  });
+  if(count>0){
+    hoshiAddCoins(total);
+    hoshiSave();
+    hoshiRenderQuests();
+    hoshiQuestMsg(T('🎉 Claimed '+count+' quests: +'+total+' coins, +'+count+' fame!',
+      '🎉 一键领取 '+count+' 个委托：+'+total+' 金币，声望 +'+count+'！'));
+  }
+}
+function hoshiShuffleBoard(){
+  if(hoshiCoins()<30)return;
+  hoshiAddCoins(-30);
+  hoshi.boardSeed=((hoshi.boardSeed||1)*1103515245+12345)>>>0;
+  hoshiSave();
+  hoshiRenderQuests();
+  hoshiQuestMsg(T('🔀 Fresh commissions pinned to the board!',
+    '🔀 新委托已经钉上公告板！'));
+}
+/* ---------- Hoshi panel plumbing ---------- */
+const HOSHI_PANELS={
+  hoshiSkyPanel:hoshiRenderSky,
+  hoshiKitchenPanel:hoshiRenderKitchen,
+  hoshiQuestPanel:hoshiRenderQuests
+};
+function hoshiAnyOpen(){
+  return Object.keys(HOSHI_PANELS).some(id=>{
+    const el=document.getElementById(id);
+    return el&&el.classList.contains('open');
+  });
+}
+function hoshiOpenPanel(id){
+  Object.keys(HOSHI_PANELS).forEach(other=>{
+    const el=document.getElementById(other);
+    if(el)el.classList.toggle('open',other===id);
+  });
+  if(typeof started!=='undefined'&&started)paused=true;
+  if(HOSHI_PANELS[id])HOSHI_PANELS[id]();
+}
+function hoshiClosePanels(){
+  let wasOpen=false;
+  Object.keys(HOSHI_PANELS).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.classList.contains('open')){el.classList.remove('open');wasOpen=true;}
+  });
+  if(wasOpen&&typeof started!=='undefined'&&started)paused=false;
+  return wasOpen;
+}
+document.querySelectorAll('[data-hoshi-close]').forEach(btn=>{
+  btn.addEventListener('click',()=>hoshiClosePanels());
+});
+Object.keys(HOSHI_PANELS).forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('click',e=>{
+    if(e.target===el)hoshiClosePanels();
+  });
+});
+addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  if(k==='escape'&&hoshiAnyOpen()){
+    e.stopPropagation();
+    hoshiClosePanels();
+    return;
+  }
+  if(e.repeat)return;
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA')return;
+  if(typeof started!=='undefined'&&!started)return;
+  if(k==='h'){
+    e.stopPropagation();
+    const el=document.getElementById('hoshiSkyPanel');
+    if(el&&el.classList.contains('open'))hoshiClosePanels();
+    else hoshiOpenPanel('hoshiSkyPanel');
+  }else if(k==='u'){
+    e.stopPropagation();
+    const el=document.getElementById('hoshiKitchenPanel');
+    if(el&&el.classList.contains('open'))hoshiClosePanels();
+    else hoshiOpenPanel('hoshiKitchenPanel');
+  }else if(k==='v'){
+    e.stopPropagation();
+    const el=document.getElementById('hoshiQuestPanel');
+    if(el&&el.classList.contains('open'))hoshiClosePanels();
+    else hoshiOpenPanel('hoshiQuestPanel');
+  }
+},true);
+setInterval(()=>{
+  if(hoshiAnyOpen()){
+    Object.keys(HOSHI_PANELS).forEach(id=>{
+      const el=document.getElementById(id);
+      if(el&&el.classList.contains('open'))HOSHI_PANELS[id]();
+    });
+  }
+},4000);
+window.__hoshi={
+  hoshi,HOSHI_CONSTELLATIONS,HOSHI_RECIPES,HOSHI_QUEST_POOL,
+  hoshiOpenPanel,hoshiClosePanels,hoshiObserve,hoshiWish,
+  hoshiCook,hoshiRestock,hoshiClaimQuest,hoshiClaimAll,
+  hoshiObservedCount,hoshiCookedCount,hoshiQuestProgress
+};
 window.__cute={cute,cuteLive,cuteLiveStart,cuteJudge,cutePhotoOpen,
   cuteSnap,cuteBondOpen,cuteCycleSeason,cuteCloseAll,cuteGift};
 </script>
