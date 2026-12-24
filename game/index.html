@@ -152,6 +152,119 @@
   #pause .heroCard canvas{width:66px;height:70px}
   @media (max-height:640px){#start .keys{display:none}
     .heroCard{width:84px}.heroCard canvas{width:64px;height:68px}}
+  /* ===== cute expansion: live stage / photo / seasons / bonds ===== */
+  #cuteDock{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;
+    flex-direction:column;gap:8px;align-items:flex-end}
+  #cuteDock button{border:2px solid rgba(255,255,255,.85);cursor:pointer;
+    background:linear-gradient(135deg,#ffd7ec,#c9e7ff);color:#5b3a5e;
+    font:700 13px/1.2 system-ui,sans-serif;padding:8px 13px;border-radius:999px;
+    box-shadow:0 4px 14px rgba(120,70,140,.28);transition:transform .15s}
+  #cuteDock button:hover{transform:translateY(-2px) scale(1.04)}
+  #cuteDock button:active{transform:scale(.96)}
+  #cuteSeasonChip{position:fixed;left:14px;bottom:14px;z-index:60;
+    background:rgba(255,250,255,.88);color:#6a446e;border-radius:999px;
+    padding:7px 14px;font:700 13px system-ui,sans-serif;
+    border:2px solid rgba(255,183,220,.8);box-shadow:0 4px 12px rgba(120,70,140,.2);
+    pointer-events:none}
+  #cuteFx{position:fixed;inset:0;z-index:40;pointer-events:none}
+  #cuteTint{position:fixed;inset:0;z-index:39;pointer-events:none;
+    transition:background 1.2s ease}
+  .cuteOverlay{position:fixed;inset:0;z-index:80;display:none;
+    align-items:center;justify-content:center;
+    background:rgba(58,32,72,.55);backdrop-filter:blur(3px)}
+  .cuteOverlay.open{display:flex}
+  .cuteCard{background:linear-gradient(160deg,#fff7fc,#eef6ff);
+    border:3px solid #ffb7dc;border-radius:22px;color:#59355f;
+    box-shadow:0 18px 50px rgba(60,25,80,.45);padding:18px 20px;
+    max-width:min(94vw,920px);max-height:92vh;overflow:auto;
+    font-family:system-ui,sans-serif}
+  .cuteCard h2{margin:0 0 4px;font-size:24px;letter-spacing:.5px}
+  .cuteCard .cuteSub{opacity:.78;font-size:13px;margin-bottom:12px}
+  .cuteRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .cuteBtn{border:2px solid #f2a7cd;background:#fff;color:#7a3f6d;cursor:pointer;
+    font:700 14px system-ui,sans-serif;padding:8px 16px;border-radius:999px;
+    transition:transform .12s,background .12s}
+  .cuteBtn:hover{background:#ffe3f2;transform:translateY(-1px)}
+  .cuteBtn.primary{background:linear-gradient(135deg,#ff8fc7,#8fc7ff);
+    color:#fff;border-color:#fff;text-shadow:0 1px 2px rgba(90,40,90,.4)}
+  .cuteBtn.sel{background:#ffd7ec;outline:3px solid #ff8fc7}
+  .cuteBtn:disabled{opacity:.45;cursor:default;transform:none}
+  .cuteSong{flex:1 1 200px;border:2px solid #f6c6e2;border-radius:16px;
+    padding:12px;background:rgba(255,255,255,.75);cursor:pointer;text-align:left;
+    font-family:system-ui,sans-serif;color:#59355f}
+  .cuteSong:hover{border-color:#ff8fc7}
+  .cuteSong.sel{background:#ffe9f5;outline:3px solid #ff8fc7}
+  .cuteSong .t{font-weight:800;font-size:16px}
+  .cuteSong .d{font-size:12px;opacity:.75;margin-top:3px;line-height:1.5}
+  .cuteSong .best{font-size:12px;color:#c2548f;font-weight:700;margin-top:5px}
+  #cuteLiveCv{display:block;margin:10px auto;border-radius:16px;
+    background:#2a1838;max-width:100%;touch-action:none}
+  .cuteStat{display:flex;gap:16px;justify-content:center;font-weight:800;
+    font-size:15px;margin:6px 0;flex-wrap:wrap}
+  .cuteStat span b{color:#d14f92}
+  #cuteLiveMsg{text-align:center;min-height:22px;font-weight:800;color:#c2548f}
+  .cuteGrade{font-size:64px;font-weight:900;text-align:center;line-height:1.1;
+    background:linear-gradient(135deg,#ff8fc7,#8fc7ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  #cutePhotoCv{display:block;margin:10px auto;border-radius:14px;max-width:100%;
+    border:6px solid #fff;box-shadow:0 8px 24px rgba(90,50,110,.3);
+    background:#ddd}
+  .cuteChip{border:2px solid #cdb7e8;background:#fff;color:#64457a;cursor:pointer;
+    font:700 13px system-ui,sans-serif;padding:6px 12px;border-radius:999px}
+  .cuteChip.sel{background:#e9dcff;outline:2px solid #a97fe0}
+  .cuteSticker{font-size:20px;padding:4px 10px}
+  #cuteCaption{flex:1 1 200px;padding:9px 14px;border-radius:999px;
+    border:2px solid #f2a7cd;font:600 14px system-ui,sans-serif;color:#59355f;
+    background:#fff;outline:none}
+  #cuteCaption:focus{border-color:#ff8fc7}
+  .cuteAlbum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px;margin-top:12px}
+  .cuteShot{border:2px solid #f6c6e2;border-radius:14px;overflow:hidden;
+    background:#fff}
+  .cuteShot img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+  .cuteShot .cap{font-size:12px;padding:6px 8px;color:#7a557f;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cuteShot .ops{display:flex;gap:6px;padding:0 8px 8px}
+  .cuteShot .ops button,.cuteShot .ops a{flex:1;text-align:center;font-size:12px;
+    font-weight:700;border:1.5px solid #f2a7cd;border-radius:999px;padding:4px 0;
+    background:#fff7fc;color:#a03d78;cursor:pointer;text-decoration:none}
+  .cuteTabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .cuteMember{display:flex;gap:14px;border:2px solid #f6c6e2;border-radius:18px;
+    padding:12px;margin-bottom:12px;background:rgba(255,255,255,.8);
+    align-items:flex-start}
+  .cuteFace{width:64px;height:64px;border-radius:50%;flex:0 0 64px;
+    display:flex;align-items:center;justify-content:center;font-size:34px;
+    border:3px solid #fff;box-shadow:0 4px 10px rgba(120,70,140,.25)}
+  .cuteMember .nm{font-weight:900;font-size:17px}
+  .cuteMember .role{font-size:12px;opacity:.72;margin:2px 0 5px}
+  .cuteHearts{font-size:16px;letter-spacing:2px}
+  .cuteBondBar{height:10px;border-radius:99px;background:#f3e2f0;overflow:hidden;
+    margin:6px 0;min-width:180px}
+  .cuteBondBar i{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#ff8fc7,#ffb37f);transition:width .4s}
+  .cuteLine{font-size:13.5px;line-height:1.55;background:#fff7fc;
+    border-left:4px solid #ffb7dc;padding:7px 10px;border-radius:0 10px 10px 0;
+    margin:7px 0}
+  .cuteAch{display:flex;gap:12px;align-items:center;border:2px solid #e4d7f5;
+    border-radius:16px;padding:10px 14px;margin-bottom:9px;background:#fff}
+  .cuteAch .ic{font-size:28px}
+  .cuteAch.locked{opacity:.48;filter:grayscale(.7)}
+  .cuteAch .at{font-weight:800}
+  .cuteAch .ad{font-size:12.5px;opacity:.75}
+  .cuteAch .done{margin-left:auto;font-weight:900;color:#3f9e63}
+  #minimapWrap{border-radius:18px!important;
+    box-shadow:0 0 0 3px rgba(255,183,220,.75),0 10px 26px rgba(90,50,110,.3)!important}
+  #minimap{border-radius:12px}
+  #cuteFlash{position:fixed;inset:0;background:#fff;z-index:95;opacity:0;
+    pointer-events:none;transition:opacity .45s ease}
+  .cuteKeys{font-size:12px;opacity:.7;text-align:center;margin-top:8px}
+  @media (max-width:640px){
+    #cuteDock button{font-size:12px;padding:7px 10px}
+    .cuteCard{padding:14px}
+    .cuteCard h2{font-size:20px}
+    .cuteMember{flex-direction:column}
+    #cuteSeasonChip{font-size:12px;bottom:64px}
+  }
 </style>
 </head>
 <body>
@@ -245,6 +358,62 @@
   </div>
 </div>
 
+<div id="cuteTint"></div>
+<canvas id="cuteFx"></canvas>
+<div id="cuteSeasonChip">🌸</div>
+<div id="cuteDock">
+  <button id="cuteLiveBtn" type="button">🎸 Live (L)</button>
+  <button id="cutePhotoBtn" type="button">📷 Photo (C)</button>
+  <button id="cuteBondBtn" type="button">💗 Bonds (K)</button>
+  <button id="cuteSeasonBtn" type="button">🍂 Season (Y)</button>
+</div>
+<div id="cuteFlash"></div>
+<div id="cuteLive" class="cuteOverlay">
+  <div class="cuteCard" style="width:min(94vw,900px)">
+    <h2 id="cuteLiveTitle">🎸 Light-Music Live</h2>
+    <div class="cuteSub" id="cuteLiveSub"></div>
+    <div id="cuteSongRow" class="cuteRow"></div>
+    <canvas id="cuteLiveCv" width="860" height="500"></canvas>
+    <div class="cuteStat" id="cuteLiveStat"></div>
+    <div id="cuteLiveMsg"></div>
+    <div class="cuteRow" style="justify-content:center;margin-top:8px">
+      <button class="cuteBtn primary" id="cuteLiveStart" type="button">▶</button>
+      <button class="cuteBtn" id="cuteLiveClose" type="button">✕</button>
+    </div>
+    <div class="cuteKeys" id="cuteLiveKeys"></div>
+  </div>
+</div>
+<div id="cutePhoto" class="cuteOverlay">
+  <div class="cuteCard" style="width:min(94vw,860px)">
+    <h2 id="cutePhotoTitle">📷 Photo Mode</h2>
+    <div class="cuteSub" id="cutePhotoSub"></div>
+    <canvas id="cutePhotoCv" width="800" height="500"></canvas>
+    <div class="cuteRow" id="cuteFilterRow" style="justify-content:center"></div>
+    <div class="cuteRow" id="cuteStickerRow"
+      style="justify-content:center;margin-top:8px"></div>
+    <div class="cuteRow" style="margin-top:12px">
+      <input id="cuteCaption" maxlength="42">
+      <button class="cuteBtn primary" id="cuteSnapBtn" type="button">📸</button>
+      <button class="cuteBtn" id="cuteRetakeBtn" type="button">↻</button>
+      <button class="cuteBtn" id="cutePhotoClose" type="button">✕</button>
+    </div>
+    <div class="cuteKeys" id="cutePhotoKeys"></div>
+  </div>
+</div>
+<div id="cuteBond" class="cuteOverlay">
+  <div class="cuteCard" style="width:min(94vw,820px)">
+    <h2 id="cuteBondTitle">💗 Club Bonds</h2>
+    <div class="cuteSub" id="cuteBondSub"></div>
+    <div class="cuteTabs">
+      <button class="cuteBtn sel" id="cuteTabBond" type="button">💗</button>
+      <button class="cuteBtn" id="cuteTabAlbum" type="button">🖼️</button>
+      <button class="cuteBtn" id="cuteTabAch" type="button">🏆</button>
+      <button class="cuteBtn" id="cuteBondClose" type="button"
+        style="margin-left:auto">✕</button>
+    </div>
+    <div id="cuteBondBody"></div>
+  </div>
+</div>
 <div id="codex" class="overlay"><div class="card panel" id="codexCard"></div></div>
 
 <div id="pause" class="overlay">
@@ -3517,6 +3686,1183 @@ function drawBigMap(){const c=$('bigmapCanvas');
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   update(dt);draw();requestAnimationFrame(frame)}
 buildHeroCards();applyLanguage();updateHUD();requestAnimationFrame(frame);
+/* =====================================================================
+   Cute expansion pack (original code written for this build):
+   1) Light-Music Live rhythm stage   2) Photo mode + album
+   3) Four-season weather layer       4) Club bonds + achievements
+   Everything is self-contained: no external assets, bilingual via T().
+   ===================================================================== */
+const CUTE_KEY='aether-vale-cute-v1';
+const cuteDefault=()=>({
+  bond:{aoi:0,rin:0,sora:0,hana:0,yuna:0},
+  best:{},album:[],season:'spring',
+  stats:{live:0,photo:0,gift:0,maxCombo:0,perfect:0,seasons:['spring']}
+});
+let cute=cuteDefault();
+try{
+  const raw=localStorage.getItem(CUTE_KEY);
+  if(raw){
+    const parsed=JSON.parse(raw);
+    cute=Object.assign(cuteDefault(),parsed);
+    cute.bond=Object.assign(cuteDefault().bond,parsed.bond||{});
+    cute.stats=Object.assign(cuteDefault().stats,parsed.stats||{});
+    if(!Array.isArray(cute.album))cute.album=[];
+    if(!Array.isArray(cute.stats.seasons))cute.stats.seasons=['spring'];
+  }
+}catch(err){cute=cuteDefault()}
+function cuteSave(){
+  try{localStorage.setItem(CUTE_KEY,JSON.stringify(cute))}
+  catch(err){
+    /* album images are the usual quota culprit: drop the oldest shots */
+    while(cute.album.length>3){
+      cute.album.shift();
+      try{localStorage.setItem(CUTE_KEY,JSON.stringify(cute));return}
+      catch(err2){/* keep trimming */}
+    }
+  }
+}
+const cuteClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const cutePick=arr=>arr[Math.floor(Math.random()*arr.length)];
+let cuteOpenId=null;
+function cuteOpen(id){
+  cuteCloseAll(true);
+  cuteOpenId=id;
+  $(id).classList.add('open');
+  if(typeof started!=='undefined'&&started)paused=true;
+  cuteRefreshLabels();
+}
+function cuteCloseAll(keepPaused){
+  for(const id of['cuteLive','cutePhoto','cuteBond'])
+    $(id).classList.remove('open');
+  cuteOpenId=null;
+  cuteLiveStop(false);
+  if(!keepPaused&&typeof started!=='undefined'&&started){
+    const pauseShown=$('pause')&&$('pause').style.display==='flex';
+    if(!pauseShown)paused=false;
+  }
+}
+function cuteToast(en,zh){
+  if(typeof showToast==='function')showToast(T(en,zh));
+}
+
+/* ---------------- club members & bonds ---------------- */
+const CUTE_CAST=[
+  {id:'aoi',face:'🐰',icon:'🎸',color:'#ffd7ec',hair:'#8a5a3b',
+   name:['Aoi','葵'],role:['Lead guitar · sunshine engine','主音吉他 · 阳光发动机'],
+   fav:'cake',
+   lines:[
+     ['Aoi tunes her guitar and grins. "One more song?"',
+      '葵调好吉他，咧嘴一笑：「再来一首？」'],
+     ['"Your timing is getting sharper! Encore practice after tea?"',
+      '「你的节奏越来越准啦！喝完茶再练安可曲？」'],
+     ['Aoi lends you her lucky pick. "It only works for friends."',
+      '葵把幸运拨片借给你：「只对朋友有效哦。」'],
+     ['"When I hear your part, my fingers just know where to go."',
+      '「一听见你的声部，我的手指就知道该往哪儿走。」'],
+     ['Aoi bumps your shoulder. "Best bandmate ever. No take-backs."',
+      '葵撞撞你的肩膀：「最佳队友，不许反悔。」']]},
+  {id:'rin',face:'🐱',icon:'🎵',color:'#d9e7ff',hair:'#2e2a3a',
+   name:['Rin','凛'],role:['Bass · quiet metronome','贝斯 · 安静的节拍器'],
+   fav:'tea',
+   lines:[
+     ['Rin nods once, counting beats under her breath.',
+      '凛轻轻点头，嘴里默默数着拍子。'],
+     ['"You held the tempo. That is rarer than you think."',
+      '「你稳住了速度。这比你想的难得多。」'],
+     ['Rin shares her annotated score, margins full of tiny stars.',
+      '凛分享了她的乐谱，页边画满了小星星。'],
+     ['"I wrote a bassline around your melody. Listen."',
+      '「我绕着你的旋律写了贝斯线。听听看。」'],
+     ['Rin smiles, small and real. "Stay in this band. Please."',
+      '凛露出小小的、真心的笑：「留在乐队里吧。拜托了。」']]},
+  {id:'sora',face:'🐶',icon:'🥁',color:'#fff0c9',hair:'#c96f2e',
+   name:['Sora','空'],role:['Drums · pocket hurricane','鼓手 · 口袋里的小飓风'],
+   fav:'cake',
+   lines:[
+     ['Sora twirls a drumstick. "Ready to make some noise?"',
+      '空转着鼓棒：「准备好吵一吵了吗？」'],
+     ['"That fill! I almost dropped my sticks laughing."',
+      '「那个加花！我笑得差点把鼓棒扔了。」'],
+     ['Sora teaches you the secret handshake. It has a drumroll.',
+      '空教你秘密握手礼，里面还带一段滚奏。'],
+     ['"You are the only one who never rushes my solos."',
+      '「只有你从不催我的独奏。」'],
+     ['Sora declares you co-captain of the rhythm section.',
+      '空宣布你成为节奏组的副队长。']]},
+  {id:'hana',face:'🐼',icon:'🎹',color:'#dcf5e3',hair:'#5a4632',
+   name:['Hana','花'],role:['Keyboard · harmony gardener','键盘 · 和声园丁'],
+   fav:'practice',
+   lines:[
+     ['Hana hums a chord and waits for you to find it.',
+      '花哼出一个和弦，等你把它找出来。'],
+     ['"Hear that? Our notes are holding hands."',
+      '「听见了吗？我们的音符在牵手。」'],
+     ['Hana presses a pressed flower into your notebook.',
+      '花把一朵压花夹进你的笔记本。'],
+     ['"I arrange best when you are in the room."',
+      '「你在场的时候，我编曲最顺。」'],
+     ['Hana plays your favourite phrase from memory, perfectly.',
+      '花凭记忆完美弹出了你最喜欢的那句旋律。']]},
+  {id:'yuna',face:'🦊',icon:'🎤',color:'#ffe3d3',hair:'#b84a6e',
+   name:['Yuna','悠娜'],role:['Vocals · stage comet','主唱 · 舞台彗星'],
+   fav:'tea',
+   lines:[
+     ['Yuna warms up with a scale that scares the pigeons.',
+      '悠娜用一段音阶开嗓，吓跑了鸽子。'],
+     ['"Sing the harmony with me. Louder. There it is!"',
+      '「跟我一起唱和声。大声点。对，就是这样！」'],
+     ['Yuna writes your name into the setlist margin, with a heart.',
+      '悠娜把你的名字写进歌单页边，还画了个爱心。'],
+     ['"Your cue is my favourite part of every song."',
+      '「你的进拍是我每首歌里最喜欢的部分。」'],
+     ['Yuna dedicates the encore to you, in front of everyone.',
+      '悠娜当着所有人的面，把安可曲献给你。']]}
+];
+const CUTE_GIFTS=[
+  {id:'tea',icon:'🍵',pts:6,name:['Warm tea','热茶']},
+  {id:'cake',icon:'🍰',pts:9,name:['Strawberry cake','草莓蛋糕']},
+  {id:'practice',icon:'🎼',pts:8,name:['Practice together','一起练习']}
+];
+const cuteLevel=id=>cuteClamp(Math.floor((cute.bond[id]||0)/40),0,5);
+function cuteBondAdd(id,pts,quiet){
+  const before=cuteLevel(id);
+  cute.bond[id]=(cute.bond[id]||0)+pts;
+  const after=cuteLevel(id);
+  cuteSave();
+  if(!quiet&&after>before){
+    const m=CUTE_CAST.find(c=>c.id===id);
+    cuteToast('💗 Bond up! '+m.name[0]+' Lv '+after,
+              '💗 羁绊提升！'+m.name[1]+' Lv '+after);
+  }
+  return after>before;
+}
+function cuteGift(memberId,giftId){
+  const m=CUTE_CAST.find(c=>c.id===memberId);
+  const g=CUTE_GIFTS.find(x=>x.id===giftId);
+  if(!m||!g)return;
+  const fav=giftId===m.fav;
+  const pts=g.pts*(fav?2:1);
+  cute.stats.gift++;
+  const levelled=cuteBondAdd(memberId,pts,true);
+  cuteSave();
+  cuteRenderBonds();
+  if(levelled)
+    cuteToast('💗 '+m.name[0]+' bond Lv '+cuteLevel(memberId)+'!',
+              '💗 '+m.name[1]+' 羁绊 Lv '+cuteLevel(memberId)+'！');
+  else if(fav)
+    cuteToast(m.icon+' '+m.name[0]+' loves it! +'+pts,
+              m.icon+' '+m.name[1]+' 超喜欢！+'+pts);
+  else
+    cuteToast(m.icon+' '+m.name[0]+' +'+pts+' bond',
+              m.icon+' '+m.name[1]+' 羁绊 +'+pts);
+}
+function cuteHearts(id){
+  const lv=cuteLevel(id);
+  return '💗'.repeat(lv)+'🤍'.repeat(5-lv);
+}
+function cuteRenderBonds(){
+  const body=$('cuteBondBody');
+  body.innerHTML='';
+  for(const m of CUTE_CAST){
+    const lv=cuteLevel(m.id);
+    const pts=cute.bond[m.id]||0;
+    const into=lv>=5?40:pts-lv*40;
+    const card=document.createElement('div');
+    card.className='cuteMember';
+    const face=document.createElement('div');
+    face.className='cuteFace';
+    face.style.background=m.color;
+    face.textContent=m.face;
+    const main=document.createElement('div');
+    main.style.flex='1';
+    const nm=document.createElement('div');
+    nm.className='nm';
+    nm.textContent=m.icon+' '+T(m.name[0],m.name[1])+'  Lv '+lv;
+    const role=document.createElement('div');
+    role.className='role';
+    role.textContent=T(m.role[0],m.role[1]);
+    const hearts=document.createElement('div');
+    hearts.className='cuteHearts';
+    hearts.textContent=cuteHearts(m.id);
+    const bar=document.createElement('div');
+    bar.className='cuteBondBar';
+    const fill=document.createElement('i');
+    fill.style.width=(into/40*100)+'%';
+    bar.appendChild(fill);
+    const line=document.createElement('div');
+    line.className='cuteLine';
+    const tier=cuteClamp(lv,0,4);
+    line.textContent=T(m.lines[tier][0],m.lines[tier][1]);
+    const row=document.createElement('div');
+    row.className='cuteRow';
+    for(const g of CUTE_GIFTS){
+      const b=document.createElement('button');
+      b.className='cuteChip';
+      b.type='button';
+      b.textContent=g.icon+' '+T(g.name[0],g.name[1]);
+      b.onclick=()=>cuteGift(m.id,g.id);
+      row.appendChild(b);
+    }
+    const hint=document.createElement('span');
+    hint.style.cssText='font-size:12px;opacity:.65';
+    hint.textContent=T('favourite gifts count double ★',
+                       '送对最爱礼物双倍 ★');
+    row.appendChild(hint);
+    main.append(nm,role,hearts,bar,line,row);
+    card.append(face,main);
+    body.appendChild(card);
+  }
+}
+
+/* ---------------- four seasons layer ---------------- */
+const CUTE_SEASONS=['spring','summer','autumn','winter'];
+const CUTE_SEASON_INFO={
+  spring:{icon:'🌸',name:['Spring','春天'],tint:'rgba(255,183,220,.07)',
+    react:['🌸 Petals drift over the town. Hana sneezes happily.',
+           '🌸 花瓣飘满小镇，花开心地打了个喷嚏。']},
+  summer:{icon:'☀️',name:['Summer','夏天'],tint:'rgba(255,220,120,.06)',
+    react:['☀️ Fireflies gather by the fountain at dusk.',
+           '☀️ 黄昏时萤火虫聚在喷泉边。']},
+  autumn:{icon:'🍂',name:['Autumn','秋天'],tint:'rgba(255,160,80,.09)',
+    react:['🍂 Leaves crunch underfoot. Sora drums on a pumpkin.',
+           '🍂 落叶踩起来沙沙响，空拿南瓜当鼓敲。']},
+  winter:{icon:'❄️',name:['Winter','冬天'],tint:'rgba(170,205,255,.10)',
+    react:['❄️ Snow hushes the valley. Yuna sings carols off-key.',
+           '❄️ 雪让山谷安静下来，悠娜跑调地唱着颂歌。']}
+};
+const cuteFxCv=$('cuteFx'),cuteFx=cuteFxCv.getContext('2d');
+let cuteParts=[];
+function cuteFxResize(){
+  cuteFxCv.width=innerWidth;
+  cuteFxCv.height=innerHeight;
+}
+addEventListener('resize',cuteFxResize);
+cuteFxResize();
+function cuteSeedParts(){
+  cuteParts=[];
+  const n=cute.season==='summer'?46:90;
+  for(let i=0;i<n;i++)cuteParts.push(cuteNewPart(true));
+}
+function cuteNewPart(anywhere){
+  return{
+    x:Math.random()*innerWidth,
+    y:anywhere?Math.random()*innerHeight:-20,
+    s:3+Math.random()*7,
+    v:.35+Math.random()*1.15,
+    sway:Math.random()*Math.PI*2,
+    swayV:.008+Math.random()*.02,
+    rot:Math.random()*Math.PI*2,
+    rotV:(Math.random()-.5)*.03,
+    glow:Math.random()
+  };
+}
+function cuteDrawParts(now){
+  cuteFx.clearRect(0,0,cuteFxCv.width,cuteFxCv.height);
+  const season=cute.season;
+  for(let i=0;i<cuteParts.length;i++){
+    const p=cuteParts[i];
+    p.sway+=p.swayV;
+    p.rot+=p.rotV;
+    if(season==='summer'){
+      p.x+=Math.sin(p.sway)*.7;
+      p.y+=Math.cos(p.sway*1.3)*.45;
+    }else{
+      p.y+=p.v*(season==='winter'?.8:1.15);
+      p.x+=Math.sin(p.sway)*(season==='spring'?1.1:.6);
+    }
+    if(p.y>innerHeight+24||p.x<-30||p.x>innerWidth+30)
+      cuteParts[i]=cuteNewPart(false);
+    cuteFx.save();
+    cuteFx.translate(p.x,p.y);
+    cuteFx.rotate(p.rot);
+    if(season==='spring'){
+      cuteFx.fillStyle='rgba(255,170,210,.85)';
+      cuteFx.beginPath();
+      cuteFx.ellipse(0,0,p.s,p.s*.55,0,0,Math.PI*2);
+      cuteFx.fill();
+      cuteFx.fillStyle='rgba(255,220,238,.9)';
+      cuteFx.beginPath();
+      cuteFx.ellipse(-p.s*.3,0,p.s*.45,p.s*.3,0,0,Math.PI*2);
+      cuteFx.fill();
+    }else if(season==='summer'){
+      const tw=.35+.65*Math.abs(Math.sin(now/700+p.glow*9));
+      cuteFx.fillStyle='rgba(255,240,150,'+(.75*tw)+')';
+      cuteFx.shadowColor='rgba(255,230,120,.95)';
+      cuteFx.shadowBlur=12*tw;
+      cuteFx.beginPath();
+      cuteFx.arc(0,0,2.4,0,Math.PI*2);
+      cuteFx.fill();
+    }else if(season==='autumn'){
+      cuteFx.fillStyle=p.glow>.5?'rgba(232,130,60,.88)':'rgba(205,90,50,.88)';
+      cuteFx.beginPath();
+      cuteFx.ellipse(0,0,p.s,p.s*.5,0,0,Math.PI*2);
+      cuteFx.fill();
+      cuteFx.strokeStyle='rgba(140,70,30,.7)';
+      cuteFx.beginPath();
+      cuteFx.moveTo(-p.s,0);cuteFx.lineTo(p.s,0);
+      cuteFx.stroke();
+    }else{
+      cuteFx.fillStyle='rgba(255,255,255,.92)';
+      cuteFx.beginPath();
+      cuteFx.arc(0,0,p.s*.42,0,Math.PI*2);
+      cuteFx.fill();
+      cuteFx.strokeStyle='rgba(210,230,255,.8)';
+      cuteFx.beginPath();
+      for(let k=0;k<3;k++){
+        const a=k*Math.PI/3;
+        cuteFx.moveTo(-Math.cos(a)*p.s,-Math.sin(a)*p.s);
+        cuteFx.lineTo(Math.cos(a)*p.s,Math.sin(a)*p.s);
+      }
+      cuteFx.stroke();
+    }
+    cuteFx.restore();
+  }
+  requestAnimationFrame(cuteDrawParts);
+}
+function cuteApplySeason(announce){
+  const info=CUTE_SEASON_INFO[cute.season];
+  $('cuteTint').style.background=info.tint;
+  $('cuteSeasonChip').textContent=
+    info.icon+' '+T(info.name[0],info.name[1])+' · Y';
+  if(!cute.stats.seasons.includes(cute.season))
+    cute.stats.seasons.push(cute.season);
+  cuteSeedParts();
+  if(typeof weather!=='undefined'){
+    if(cute.season==='winter')weather='snow';
+    else if(weather==='snow')weather='sunny';
+    try{AudioEngine.setRain(weather==='rain')}catch(err){}
+  }
+  cuteSave();
+  if(announce)cuteToast(info.react[0],info.react[1]);
+}
+function cuteCycleSeason(){
+  const idx=CUTE_SEASONS.indexOf(cute.season);
+  cute.season=CUTE_SEASONS[(idx+1)%CUTE_SEASONS.length];
+  cuteApplySeason(true);
+}
+/* ---------------- light-music live: rhythm stage ---------------- */
+const CUTE_SONGS=[
+  {id:'sakura',icon:'🌸',bpm:112,bars:10,base:261.63,star:'hana',
+   name:['Sakura After School','放学后的樱花'],
+   desc:['Gentle piano-led opener. Easy lanes, sweet melody.',
+         '温柔的钢琴开场，谱面简单，旋律甜甜的。'],
+   tune:[0,2,4,7,4,2,0,2,4,4,2,0,-3,0,2,2,
+         0,2,4,7,9,7,4,2,4,2,0,2,0,0,-3,-3]},
+  {id:'tea',icon:'🍵',bpm:132,bars:12,base:293.66,star:'aoi',
+   name:['Tea Party Panic!','茶会大慌乱！'],
+   desc:['Bouncy guitar riff. Watch the off-beat hops.',
+         '蹦跳的吉他 riff，小心切分音连跳。'],
+   tune:[7,7,9,7,4,7,9,12,9,7,4,2,4,4,7,7,
+         9,9,12,9,7,9,7,4,2,4,7,4,2,0,2,4,
+         7,7,9,7,4,7,9,12,14,12,9,7,9,7,4,4]},
+  {id:'encore',icon:'🌟',bpm:148,bars:14,base:329.63,star:'yuna',
+   name:['Starlight Encore','星光安可'],
+   desc:['Finale speed. Dense chart, big combo glory.',
+         '压轴速度，密集谱面，连击荣光拉满。'],
+   tune:[12,9,7,9,12,14,12,9,7,9,12,9,7,4,7,9,
+         12,12,14,16,14,12,9,12,9,7,9,7,4,7,4,2,
+         12,9,7,9,12,14,12,9,16,14,12,14,12,9,7,9,
+         7,9,12,9,7,4,2,4,7,7,9,12,9,7,4,4]}
+];
+const CUTE_LANES=[
+  {key:'d',label:'D',color:'#ff8fc7'},
+  {key:'f',label:'F',color:'#ffb37f'},
+  {key:'j',label:'J',color:'#7fd8a4'},
+  {key:'k',label:'K',color:'#8fc7ff'}
+];
+let cuteSongId='sakura';
+const cuteLive={playing:false,song:null,notes:[],startAt:0,score:0,
+  combo:0,maxCombo:0,gauge:70,counts:{perfect:0,great:0,good:0,miss:0},
+  msg:'',msgAt:0,flash:[0,0,0,0],lastBeat:-1,raf:0,finished:false};
+let cuteAudio=null;
+function cuteTone(freq,dur,type,vol){
+  try{
+    if(!cuteAudio)
+      cuteAudio=new(window.AudioContext||window.webkitAudioContext)();
+    if(cuteAudio.state==='suspended')cuteAudio.resume();
+    const t=cuteAudio.currentTime;
+    const osc=cuteAudio.createOscillator();
+    const gain=cuteAudio.createGain();
+    osc.type=type||'triangle';
+    osc.frequency.setValueAtTime(freq,t);
+    gain.gain.setValueAtTime(vol||.16,t);
+    gain.gain.exponentialRampToValueAtTime(.001,t+(dur||.28));
+    osc.connect(gain).connect(cuteAudio.destination);
+    osc.start(t);osc.stop(t+(dur||.28)+.02);
+  }catch(err){/* audio is decoration, never fatal */}
+}
+function cuteSeeded(seed){
+  let s=seed>>>0;
+  return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+}
+function cuteBuildChart(song){
+  const beat=60/song.bpm;
+  const rng=cuteSeeded(song.id.length*7919+song.bpm*131);
+  const notes=[];
+  const totalBeats=song.bars*4;
+  for(let b=0;b<totalBeats;b++){
+    const deg=song.tune[b%song.tune.length];
+    /* rests keep easy songs breathable; dense songs fill more */
+    const density=song.bpm<120?.72:song.bpm<140?.86:.95;
+    if(b>1&&rng()>density)continue;
+    let lane=((deg%4)+4)%4;
+    if(rng()<.22)lane=Math.floor(rng()*4);
+    notes.push({t:2+b*beat,lane,deg,hit:false,missed:false});
+    /* off-beat echo notes on the harder charts */
+    if(song.bpm>=132&&b%2===1&&rng()<.45){
+      const deg2=song.tune[(b+3)%song.tune.length];
+      notes.push({t:2+(b+.5)*beat,lane:(lane+1+Math.floor(rng()*3))%4,
+        deg:deg2,hit:false,missed:false});
+    }
+  }
+  notes.sort((a,b)=>a.t-b.t);
+  return notes;
+}
+function cuteRenderSongs(){
+  const row=$('cuteSongRow');
+  row.innerHTML='';
+  for(const song of CUTE_SONGS){
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='cuteSong'+(song.id===cuteSongId?' sel':'');
+    const star=CUTE_CAST.find(c=>c.id===song.star);
+    const best=cute.best[song.id];
+    card.innerHTML='';
+    const t=document.createElement('div');t.className='t';
+    t.textContent=song.icon+' '+T(song.name[0],song.name[1]);
+    const d=document.createElement('div');d.className='d';
+    d.textContent=T(song.desc[0],song.desc[1])+' · '+song.bpm+' BPM · '+
+      star.icon+' '+T(star.name[0],star.name[1]);
+    const b=document.createElement('div');b.className='best';
+    b.textContent=best?T('Best ','最高 ')+best:T('Not played yet','还没演奏过');
+    card.append(t,d,b);
+    card.onclick=()=>{
+      cuteSongId=song.id;
+      cuteRenderSongs();
+      cuteDrawLiveIdle();
+    };
+    row.appendChild(card);
+  }
+}
+function cuteLiveOpen(){
+  cuteOpen('cuteLive');
+  cuteRenderSongs();
+  $('cuteLiveMsg').textContent='';
+  cuteDrawLiveIdle();
+  cuteLiveStat();
+}
+function cuteLiveStat(){
+  const el=$('cuteLiveStat');
+  if(!cuteLive.song&&!cuteLive.finished){el.innerHTML='';return}
+  const c=cuteLive.counts;
+  el.innerHTML='';
+  const parts=[
+    ['⭐ '+T('Score','分数')+' ',cuteLive.score],
+    ['🔥 '+T('Combo','连击')+' ',cuteLive.combo],
+    ['💖 Perfect ',c.perfect],
+    ['✨ Great ',c.great],
+    ['🍃 Good ',c.good],
+    ['💦 Miss ',c.miss]
+  ];
+  for(const[lab,val]of parts){
+    const s=document.createElement('span');
+    s.textContent=lab;
+    const b=document.createElement('b');b.textContent=val;
+    s.appendChild(b);
+    el.appendChild(s);
+  }
+}
+function cuteLiveStart(){
+  const song=CUTE_SONGS.find(s=>s.id===cuteSongId)||CUTE_SONGS[0];
+  cuteLive.song=song;
+  cuteLive.notes=cuteBuildChart(song);
+  cuteLive.score=0;cuteLive.combo=0;cuteLive.maxCombo=0;
+  cuteLive.gauge=70;cuteLive.finished=false;cuteLive.playing=true;
+  cuteLive.counts={perfect:0,great:0,good:0,miss:0};
+  cuteLive.msg='';cuteLive.lastBeat=-1;
+  cuteLive.flash=[0,0,0,0];
+  cuteLive.startAt=performance.now()/1000;
+  $('cuteLiveMsg').textContent=T('Get ready…','准备…');
+  cuteTone(song.base,.4,'sine',.12);
+  cancelAnimationFrame(cuteLive.raf);
+  cuteLive.raf=requestAnimationFrame(cuteLiveFrame);
+}
+function cuteLiveStop(finished){
+  if(cuteLive.playing&&!finished){
+    cuteLive.playing=false;
+    cancelAnimationFrame(cuteLive.raf);
+  }
+}
+function cuteLiveNow(){
+  return performance.now()/1000-cuteLive.startAt;
+}
+function cuteJudge(lane){
+  if(!cuteLive.playing)return;
+  cuteLive.flash[lane]=performance.now();
+  const now=cuteLiveNow();
+  let best=null,bestDiff=1e9;
+  for(const n of cuteLive.notes){
+    if(n.lane!==lane||n.hit||n.missed)continue;
+    const diff=Math.abs(n.t-now);
+    if(diff<bestDiff){bestDiff=diff;best=n}
+    if(n.t-now>.3)break;
+  }
+  if(!best||bestDiff>.18){
+    cuteLive.msg=T('…','…');
+    cuteLive.msgAt=performance.now();
+    return;
+  }
+  best.hit=true;
+  const song=cuteLive.song;
+  const freq=song.base*Math.pow(2,best.deg/12);
+  let label,pts;
+  if(bestDiff<=.06){label='PERFECT';pts=300;cuteLive.counts.perfect++;
+    cuteLive.gauge=cuteClamp(cuteLive.gauge+2,0,100)}
+  else if(bestDiff<=.11){label='GREAT';pts=200;cuteLive.counts.great++;
+    cuteLive.gauge=cuteClamp(cuteLive.gauge+1,0,100)}
+  else{label='GOOD';pts=100;cuteLive.counts.good++}
+  cuteLive.combo++;
+  cuteLive.maxCombo=Math.max(cuteLive.maxCombo,cuteLive.combo);
+  cuteLive.score+=pts+Math.min(200,cuteLive.combo*2);
+  cuteLive.msg=label+(cuteLive.combo>=10?'  '+cuteLive.combo+' COMBO':'');
+  cuteLive.msgAt=performance.now();
+  cuteTone(freq,.3,'triangle',.18);
+  cuteTone(freq*2,.16,'sine',.05);
+  cuteLiveStat();
+}
+function cuteLiveFrame(){
+  if(!cuteLive.playing)return;
+  const now=cuteLiveNow();
+  const song=cuteLive.song;
+  const beat=60/song.bpm;
+  const beatIdx=Math.floor((now-2)/beat);
+  if(now>=2&&beatIdx!==cuteLive.lastBeat){
+    cuteLive.lastBeat=beatIdx;
+    cuteTone(beatIdx%4===0?880:660,.06,'sine',.035);
+  }
+  for(const n of cuteLive.notes){
+    if(!n.hit&&!n.missed&&now-n.t>.18){
+      n.missed=true;
+      cuteLive.counts.miss++;
+      cuteLive.combo=0;
+      cuteLive.gauge=cuteClamp(cuteLive.gauge-6,0,100);
+      cuteLive.msg='MISS';
+      cuteLive.msgAt=performance.now();
+      cuteTone(140,.18,'sawtooth',.05);
+      cuteLiveStat();
+    }
+  }
+  cuteDrawLive(now);
+  const last=cuteLive.notes[cuteLive.notes.length-1];
+  if(cuteLive.gauge<=0||(last&&now>last.t+1.1)){
+    cuteLiveFinish(cuteLive.gauge<=0);
+    return;
+  }
+  cuteLive.raf=requestAnimationFrame(cuteLiveFrame);
+}
+function cuteGrade(){
+  const c=cuteLive.counts;
+  const total=Math.max(1,c.perfect+c.great+c.good+c.miss);
+  const acc=(c.perfect+c.great*.75+c.good*.45)/total;
+  if(acc>=.92&&c.miss===0)return'S';
+  if(acc>=.85)return'A';
+  if(acc>=.7)return'B';
+  if(acc>=.5)return'C';
+  return'D';
+}
+function cuteLiveFinish(failed){
+  cuteLive.playing=false;
+  cuteLive.finished=true;
+  const song=cuteLive.song;
+  const grade=failed?'D':cuteGrade();
+  const prevBest=cute.best[song.id]||0;
+  const isBest=cuteLive.score>prevBest;
+  if(isBest)cute.best[song.id]=cuteLive.score;
+  cute.stats.live++;
+  cute.stats.perfect+=cuteLive.counts.perfect;
+  cute.stats.maxCombo=Math.max(cute.stats.maxCombo,cuteLive.maxCombo);
+  for(const m of CUTE_CAST)
+    cuteBondAdd(m.id,m.id===song.star?12:4,true);
+  cuteSave();
+  cuteRenderSongs();
+  cuteLiveStat();
+  cuteDrawLive(cuteLiveNow(),grade);
+  $('cuteLiveMsg').textContent=failed
+    ?T('The crowd faded… practice and retry!','观众散场了…练练再来！')
+    :T('Encore! Grade '+grade+(isBest?' · new best!':'')+
+       ' · bonds +12/+4',
+       '安可！评级 '+grade+(isBest?' · 新纪录！':'')+' · 羁绊 +12/+4');
+  if(!failed){
+    const notes=[0,4,7,12];
+    notes.forEach((d,i)=>setTimeout(
+      ()=>cuteTone(song.base*Math.pow(2,d/12),.45,'triangle',.15),i*130));
+  }
+}
+function cuteDrawChibi(g,x,y,s,member,bounce,active){
+  const bob=Math.abs(Math.sin(bounce))*7*s;
+  g.save();
+  g.translate(x,y-bob);
+  g.scale(s,s);
+  /* dress */
+  g.fillStyle=member.color;
+  g.beginPath();
+  g.moveTo(-17,44);g.lineTo(-9,8);g.lineTo(9,8);g.lineTo(17,44);
+  g.closePath();g.fill();
+  g.strokeStyle='rgba(120,70,120,.35)';g.lineWidth=2;g.stroke();
+  /* arms */
+  g.strokeStyle='#ffd9c2';g.lineWidth=7;g.lineCap='round';
+  const swing=active?Math.sin(bounce*2)*10:4;
+  g.beginPath();g.moveTo(-8,14);g.lineTo(-22,26+swing);g.stroke();
+  g.beginPath();g.moveTo(8,14);g.lineTo(22,26-swing);g.stroke();
+  /* head */
+  g.fillStyle='#ffe3d0';
+  g.beginPath();g.arc(0,-8,17,0,Math.PI*2);g.fill();
+  /* hair cap + twin tails */
+  g.fillStyle=member.hair;
+  g.beginPath();g.arc(0,-13,18,Math.PI*.95,Math.PI*2.05);g.fill();
+  g.beginPath();g.ellipse(-19,-2,6,15,.25,0,Math.PI*2);g.fill();
+  g.beginPath();g.ellipse(19,-2,6,15,-.25,0,Math.PI*2);g.fill();
+  g.fillStyle='#ff8fc7';
+  g.beginPath();g.arc(-16,-20,4.5,0,Math.PI*2);g.fill();
+  g.beginPath();g.arc(16,-20,4.5,0,Math.PI*2);g.fill();
+  /* face */
+  g.fillStyle='#4a2c40';
+  g.beginPath();g.arc(-6,-8,2.1,0,Math.PI*2);g.fill();
+  g.beginPath();g.arc(6,-8,2.1,0,Math.PI*2);g.fill();
+  g.strokeStyle='#c2548f';g.lineWidth=2;
+  g.beginPath();g.arc(0,-3,4,.15*Math.PI,.85*Math.PI);g.stroke();
+  g.fillStyle='rgba(255,140,180,.55)';
+  g.beginPath();g.ellipse(-11,-3,4,2.4,0,0,Math.PI*2);g.fill();
+  g.beginPath();g.ellipse(11,-3,4,2.4,0,0,Math.PI*2);g.fill();
+  g.font='21px system-ui';
+  g.textAlign='center';
+  g.fillText(member.icon,0,40);
+  g.restore();
+}
+function cuteDrawStage(g,w,h,now){
+  const grad=g.createLinearGradient(0,0,0,h);
+  grad.addColorStop(0,'#3a2150');
+  grad.addColorStop(.62,'#5b2a63');
+  grad.addColorStop(1,'#2a1838');
+  g.fillStyle=grad;g.fillRect(0,0,w,h);
+  /* marquee dots */
+  for(let i=0;i<26;i++){
+    const on=Math.floor(now*2+i)%2===0;
+    g.fillStyle=on?'rgba(255,220,150,.95)':'rgba(255,160,210,.5)';
+    g.beginPath();
+    g.arc(24+i*(w-48)/25,18,4,0,Math.PI*2);
+    g.fill();
+  }
+  /* spotlights */
+  for(let i=0;i<5;i++){
+    const x=w*(.14+i*.18);
+    const sway=Math.sin(now*1.4+i*1.3)*36;
+    const lg=g.createLinearGradient(x,26,x+sway,300);
+    lg.addColorStop(0,'rgba(255,240,190,.34)');
+    lg.addColorStop(1,'rgba(255,240,190,0)');
+    g.fillStyle=lg;
+    g.beginPath();
+    g.moveTo(x-9,26);g.lineTo(x+9,26);
+    g.lineTo(x+sway+58,300);g.lineTo(x+sway-58,300);
+    g.closePath();g.fill();
+  }
+  /* stage floor */
+  g.fillStyle='#7a4470';
+  g.beginPath();g.ellipse(w/2,318,w*.46,42,0,0,Math.PI*2);g.fill();
+  g.fillStyle='#96608a';
+  g.beginPath();g.ellipse(w/2,310,w*.46,40,0,0,Math.PI*2);g.fill();
+  /* the five members */
+  const beatPhase=cuteLive.song
+    ?Math.max(0,(now-2))*cuteLive.song.bpm/60*Math.PI
+    :now*2.2;
+  CUTE_CAST.forEach((m,i)=>{
+    const x=w*(.14+i*.18);
+    const active=cuteLive.playing&&
+      performance.now()-cuteLive.flash[i%4]<240;
+    cuteDrawChibi(g,x,252,i===2?1.12:.98,m,beatPhase+i*.7,active);
+    g.fillStyle='rgba(255,255,255,.9)';
+    g.font='700 13px system-ui';
+    g.textAlign='center';
+    g.fillText(T(m.name[0],m.name[1]),x,322);
+  });
+  /* crowd silhouettes */
+  g.fillStyle='rgba(24,12,34,.85)';
+  for(let i=0;i<22;i++){
+    const x=18+i*(w-36)/21;
+    const bob=Math.abs(Math.sin(now*3+i*1.7))*5;
+    g.beginPath();g.arc(x,h-8-bob,15,Math.PI,0);g.fill();
+  }
+}
+function cuteDrawLiveIdle(){
+  const cv2=$('cuteLiveCv'),g=cv2.getContext('2d');
+  cuteDrawStage(g,cv2.width,cv2.height,performance.now()/1000);
+  g.fillStyle='rgba(255,255,255,.95)';
+  g.font='800 26px system-ui';
+  g.textAlign='center';
+  const song=CUTE_SONGS.find(s=>s.id===cuteSongId);
+  g.fillText(song.icon+' '+T(song.name[0],song.name[1]),
+             cv2.width/2,392);
+  g.font='600 16px system-ui';
+  g.fillText(T('Pick a song, press Start, hit D F J K on the beat!',
+               '选好歌，点开始，跟着节拍按 D F J K！'),
+             cv2.width/2,424);
+}
+function cuteDrawLive(now,grade){
+  const cv2=$('cuteLiveCv'),g=cv2.getContext('2d');
+  const w=cv2.width,h=cv2.height;
+  cuteDrawStage(g,w,h,now);
+  /* lane board */
+  const laneW=92,boardX=w/2-laneW*2,top=336,hitY=462;
+  g.fillStyle='rgba(20,10,32,.72)';
+  g.beginPath();
+  g.roundRect(boardX-14,top-12,laneW*4+28,hitY-top+52,18);
+  g.fill();
+  const approach=1.55;
+  for(let lane=0;lane<4;lane++){
+    const x=boardX+lane*laneW+laneW/2;
+    const flashed=performance.now()-cuteLive.flash[lane]<160;
+    g.fillStyle=flashed?'rgba(255,255,255,.20)':'rgba(255,255,255,.05)';
+    g.fillRect(boardX+lane*laneW+3,top,laneW-6,hitY-top+34);
+    g.strokeStyle=CUTE_LANES[lane].color;
+    g.lineWidth=flashed?5:3;
+    g.beginPath();g.arc(x,hitY,25,0,Math.PI*2);g.stroke();
+    g.fillStyle='#fff';
+    g.font='800 17px system-ui';
+    g.textAlign='center';
+    g.fillText(CUTE_LANES[lane].label,x,hitY+6);
+  }
+  for(const n of cuteLive.notes){
+    if(n.hit)continue;
+    const dt=n.t-now;
+    if(dt>approach||dt<-.25)continue;
+    const x=boardX+n.lane*laneW+laneW/2;
+    const y=hitY-(dt/approach)*(hitY-top);
+    g.fillStyle=n.missed?'rgba(150,150,160,.5)':CUTE_LANES[n.lane].color;
+    g.shadowColor=CUTE_LANES[n.lane].color;
+    g.shadowBlur=n.missed?0:14;
+    g.beginPath();g.arc(x,y,21,0,Math.PI*2);g.fill();
+    g.shadowBlur=0;
+    g.fillStyle='#fff';
+    g.font='19px system-ui';
+    g.textAlign='center';
+    g.fillText('♪',x,y+7);
+  }
+  /* audience gauge */
+  g.fillStyle='rgba(255,255,255,.22)';
+  g.beginPath();g.roundRect(28,44,190,14,7);g.fill();
+  g.fillStyle=cuteLive.gauge>30?'#ff8fc7':'#ff5f6d';
+  g.beginPath();
+  g.roundRect(28,44,190*cuteLive.gauge/100,14,7);
+  g.fill();
+  g.fillStyle='#fff';
+  g.font='700 12px system-ui';
+  g.textAlign='left';
+  g.fillText(T('AUDIENCE','观众热情'),28,40);
+  g.textAlign='right';
+  g.font='800 24px system-ui';
+  g.fillText(String(cuteLive.score),w-28,58);
+  if(cuteLive.combo>=5){
+    g.font='900 30px system-ui';
+    g.fillStyle='#ffd7ec';
+    g.fillText(cuteLive.combo+' COMBO',w-28,92);
+  }
+  /* countdown / judgement pop */
+  g.textAlign='center';
+  if(now<2&&cuteLive.playing){
+    g.fillStyle='#fff';
+    g.font='900 72px system-ui';
+    g.fillText(String(Math.ceil(2-now)),w/2,220);
+  }else if(cuteLive.msg&&performance.now()-cuteLive.msgAt<620){
+    const age=(performance.now()-cuteLive.msgAt)/620;
+    g.globalAlpha=1-age*.7;
+    g.fillStyle=cuteLive.msg==='MISS'?'#b9b3c9':'#ffe27a';
+    g.font='900 '+(40-age*8)+'px system-ui';
+    g.fillText(cuteLive.msg,w/2,392-age*26);
+    g.globalAlpha=1;
+  }
+  if(grade){
+    g.fillStyle='rgba(30,14,44,.55)';
+    g.fillRect(0,0,w,h);
+    g.fillStyle='#ffe27a';
+    g.font='900 130px system-ui';
+    g.fillText(grade,w/2,268);
+    g.fillStyle='#fff';
+    g.font='800 24px system-ui';
+    g.fillText(T('Score ','分数 ')+cuteLive.score+' · '+
+      T('Max combo ','最高连击 ')+cuteLive.maxCombo,w/2,318);
+  }
+}
+/* ---------------- photo mode & album ---------------- */
+const CUTE_FILTERS=[
+  {id:'none',name:['Natural','原图'],css:'none'},
+  {id:'warm',name:['Warm','暖阳'],css:'sepia(.35) saturate(1.25) brightness(1.05)'},
+  {id:'pink',name:['Sakura','樱粉'],css:'hue-rotate(-18deg) saturate(1.5) brightness(1.08)'},
+  {id:'mint',name:['Mint','薄荷'],css:'hue-rotate(38deg) saturate(1.15) brightness(1.04)'},
+  {id:'mono',name:['Mono','黑白'],css:'grayscale(1) contrast(1.12)'},
+  {id:'dream',name:['Dream','梦境'],css:'saturate(1.6) brightness(1.12) contrast(.92)'}
+];
+const CUTE_STICKERS=['🎀','🌸','⭐','💗','🎵','🍰','🐰','🌈','✨','🍓'];
+const cutePhoto={filter:'none',stickers:[],brush:'🎀',shot:null};
+function cutePhotoCapture(){
+  const src=document.getElementById('game');
+  const keep=document.createElement('canvas');
+  keep.width=800;keep.height=500;
+  const g=keep.getContext('2d');
+  const scale=Math.max(800/src.width,500/src.height);
+  const dw=src.width*scale,dh=src.height*scale;
+  g.fillStyle='#cfe8ff';
+  g.fillRect(0,0,800,500);
+  try{g.drawImage(src,(800-dw)/2,(500-dh)/2,dw,dh)}
+  catch(err){/* a blank sky still makes a fine sticker canvas */}
+  cutePhoto.shot=keep;
+  cutePhotoDraw();
+}
+function cutePhotoDraw(){
+  const cv2=$('cutePhotoCv'),g=cv2.getContext('2d');
+  const f=CUTE_FILTERS.find(x=>x.id===cutePhoto.filter);
+  g.save();
+  g.filter=f?f.css:'none';
+  if(cutePhoto.shot)g.drawImage(cutePhoto.shot,0,0);
+  else{g.fillStyle='#cfe8ff';g.fillRect(0,0,800,500)}
+  g.restore();
+  /* soft vignette frame */
+  const vg=g.createRadialGradient(400,250,240,400,250,540);
+  vg.addColorStop(0,'rgba(255,255,255,0)');
+  vg.addColorStop(1,'rgba(255,170,215,.28)');
+  g.fillStyle=vg;
+  g.fillRect(0,0,800,500);
+  g.strokeStyle='rgba(255,255,255,.9)';
+  g.lineWidth=10;
+  g.strokeRect(5,5,790,490);
+  for(const s of cutePhoto.stickers){
+    g.save();
+    g.translate(s.x,s.y);
+    g.rotate(s.rot);
+    g.font=s.size+'px system-ui';
+    g.textAlign='center';
+    g.shadowColor='rgba(255,255,255,.9)';
+    g.shadowBlur=6;
+    g.fillText(s.emoji,0,s.size*.35);
+    g.restore();
+  }
+  const cap=$('cuteCaption').value.trim();
+  if(cap){
+    g.fillStyle='rgba(255,250,253,.88)';
+    g.beginPath();g.roundRect(190,436,420,42,21);g.fill();
+    g.fillStyle='#7a3f6d';
+    g.font='700 21px system-ui';
+    g.textAlign='center';
+    g.fillText(cap,400,464);
+  }
+  g.fillStyle='rgba(122,63,109,.75)';
+  g.font='700 15px system-ui';
+  g.textAlign='right';
+  g.fillText('Aether Vale 📷',782,32);
+}
+function cuteRenderPhotoTools(){
+  const fr=$('cuteFilterRow');
+  fr.innerHTML='';
+  for(const f of CUTE_FILTERS){
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='cuteChip'+(f.id===cutePhoto.filter?' sel':'');
+    b.textContent=T(f.name[0],f.name[1]);
+    b.onclick=()=>{cutePhoto.filter=f.id;cuteRenderPhotoTools();cutePhotoDraw()};
+    fr.appendChild(b);
+  }
+  const sr=$('cuteStickerRow');
+  sr.innerHTML='';
+  for(const emoji of CUTE_STICKERS){
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='cuteChip cuteSticker'+(emoji===cutePhoto.brush?' sel':'');
+    b.textContent=emoji;
+    b.onclick=()=>{cutePhoto.brush=emoji;cuteRenderPhotoTools()};
+    sr.appendChild(b);
+  }
+  const undo=document.createElement('button');
+  undo.type='button';
+  undo.className='cuteChip';
+  undo.textContent='↩ '+T('Undo sticker','撤销贴纸');
+  undo.onclick=()=>{cutePhoto.stickers.pop();cutePhotoDraw()};
+  sr.appendChild(undo);
+}
+function cutePhotoOpen(){
+  cutePhoto.stickers=[];
+  cuteOpen('cutePhoto');
+  cuteRenderPhotoTools();
+  cutePhotoCapture();
+}
+function cuteSnap(){
+  cutePhotoDraw();
+  const out=document.createElement('canvas');
+  out.width=640;out.height=400;
+  out.getContext('2d').drawImage($('cutePhotoCv'),0,0,640,400);
+  let img='';
+  try{img=out.toDataURL('image/jpeg',.74)}catch(err){img=''}
+  const cap=$('cuteCaption').value.trim()||
+    T('A moment in the Vale','山谷里的一瞬间');
+  if(img){
+    cute.album.unshift({img,cap,ts:Date.now()});
+    while(cute.album.length>12)cute.album.pop();
+  }
+  cute.stats.photo++;
+  const member=cutePick(CUTE_CAST);
+  cuteBondAdd(member.id,3,true);
+  cuteSave();
+  const flash=$('cuteFlash');
+  flash.style.transition='none';
+  flash.style.opacity='.92';
+  requestAnimationFrame(()=>{
+    flash.style.transition='opacity .5s ease';
+    flash.style.opacity='0';
+  });
+  cuteTone(1560,.12,'sine',.1);
+  setTimeout(()=>cuteTone(2090,.16,'sine',.08),90);
+  cuteToast('📸 '+T('Saved to album! ','已存入相册！')+
+    member.icon+' '+T(member.name[0],member.name[1])+' +3',
+    '📸 已存入相册！'+member.icon+' '+member.name[1]+' +3');
+}
+function cuteRenderAlbum(){
+  const body=$('cuteBondBody');
+  body.innerHTML='';
+  if(!cute.album.length){
+    const p=document.createElement('p');
+    p.style.cssText='text-align:center;opacity:.7;padding:26px 0';
+    p.textContent=T('No photos yet — press C anywhere in the valley!',
+                    '还没有照片——在山谷里任意处按 C 拍一张吧！');
+    body.appendChild(p);
+    return;
+  }
+  const grid=document.createElement('div');
+  grid.className='cuteAlbum';
+  cute.album.forEach((shot,idx)=>{
+    const card=document.createElement('div');
+    card.className='cuteShot';
+    const img=document.createElement('img');
+    img.src=shot.img;
+    img.alt=shot.cap;
+    const cap=document.createElement('div');
+    cap.className='cap';
+    const when=new Date(shot.ts);
+    cap.textContent=shot.cap+' · '+(when.getMonth()+1)+'/'+when.getDate();
+    const ops=document.createElement('div');
+    ops.className='ops';
+    const dl=document.createElement('a');
+    dl.href=shot.img;
+    dl.download='aether-vale-photo-'+(idx+1)+'.jpg';
+    dl.textContent='⬇ '+T('Save','下载');
+    const del=document.createElement('button');
+    del.type='button';
+    del.textContent='🗑 '+T('Delete','删除');
+    del.onclick=()=>{
+      cute.album.splice(idx,1);
+      cuteSave();
+      cuteRenderAlbum();
+    };
+    ops.append(dl,del);
+    card.append(img,cap,ops);
+    grid.appendChild(card);
+  });
+  body.appendChild(grid);
+}
+
+/* ---------------- achievements (cute wing) ---------------- */
+const CUTE_ACH=[
+  {icon:'🎸',name:['First Live','初次登台'],
+   desc:['Play any song on the live stage','在 Live 舞台演奏任意一首歌'],
+   test:()=>cute.stats.live>=1},
+  {icon:'🔥',name:['Combo Fever','连击狂热'],
+   desc:['Reach a 30 combo in one song','单曲达成 30 连击'],
+   test:()=>cute.stats.maxCombo>=30},
+  {icon:'💖',name:['Perfect Storm','完美风暴'],
+   desc:['Land 60 PERFECT notes in total','累计打出 60 个 PERFECT'],
+   test:()=>cute.stats.perfect>=60},
+  {icon:'📷',name:['Vale Photographer','山谷摄影师'],
+   desc:['Save 5 photos to the album','往相册存 5 张照片'],
+   test:()=>cute.stats.photo>=5},
+  {icon:'🍰',name:['Gift Giver','送礼达人'],
+   desc:['Give 10 gifts to club members','给部员送 10 次礼物'],
+   test:()=>cute.stats.gift>=10},
+  {icon:'💗',name:['Best Friends','挚友'],
+   desc:['Raise any bond to level 3','把任意羁绊升到 3 级'],
+   test:()=>CUTE_CAST.some(m=>cuteLevel(m.id)>=3)},
+  {icon:'👑',name:['Club Heart','轻音部之心'],
+   desc:['Raise every bond to level 2','把所有羁绊升到 2 级'],
+   test:()=>CUTE_CAST.every(m=>cuteLevel(m.id)>=2)},
+  {icon:'🍂',name:['Four Seasons','四季巡游'],
+   desc:['Visit all four seasons (Y)','集齐春夏秋冬（按 Y）'],
+   test:()=>cute.stats.seasons.length>=4},
+  {icon:'🌟',name:['Encore Legend','安可传说'],
+   desc:['Clear all three songs','通关全部三首歌'],
+   test:()=>CUTE_SONGS.every(s=>(cute.best[s.id]||0)>0)}
+];
+function cuteRenderAch(){
+  const body=$('cuteBondBody');
+  body.innerHTML='';
+  for(const a of CUTE_ACH){
+    const done=a.test();
+    const row=document.createElement('div');
+    row.className='cuteAch'+(done?'':' locked');
+    const ic=document.createElement('div');
+    ic.className='ic';ic.textContent=a.icon;
+    const mid=document.createElement('div');
+    const at=document.createElement('div');
+    at.className='at';at.textContent=T(a.name[0],a.name[1]);
+    const ad=document.createElement('div');
+    ad.className='ad';ad.textContent=T(a.desc[0],a.desc[1]);
+    mid.append(at,ad);
+    const mark=document.createElement('div');
+    mark.className='done';
+    mark.textContent=done?'✓':'🔒';
+    row.append(ic,mid,mark);
+    body.appendChild(row);
+  }
+}
+
+/* ---------------- labels, wiring, keys ---------------- */
+let cuteTab='bond';
+function cuteRenderBondTab(){
+  for(const[tab,id]of[['bond','cuteTabBond'],['album','cuteTabAlbum'],
+                       ['ach','cuteTabAch']])
+    $(id).classList.toggle('sel',cuteTab===tab);
+  if(cuteTab==='bond')cuteRenderBonds();
+  else if(cuteTab==='album')cuteRenderAlbum();
+  else cuteRenderAch();
+}
+function cuteBondOpen(){
+  cuteOpen('cuteBond');
+  cuteRenderBondTab();
+}
+let cuteLastLang='';
+function cuteRefreshLabels(){
+  cuteLastLang=lang;
+  $('cuteLiveBtn').textContent='🎸 '+T('Live (L)','Live演奏 (L)');
+  $('cutePhotoBtn').textContent='📷 '+T('Photo (C)','照相 (C)');
+  $('cuteBondBtn').textContent='💗 '+T('Bonds (K)','羁绊 (K)');
+  $('cuteSeasonBtn').textContent='🍂 '+T('Season (Y)','季节 (Y)');
+  $('cuteLiveTitle').textContent=
+    T('🎸 Light-Music Live','🎸 轻音部 Live 演奏');
+  $('cuteLiveSub').textContent=T(
+    'Five chibi musicians, four lanes, one encore. Bonds grow after every show!',
+    '五位萌物乐手、四条轨道、一次安可。每次演奏后羁绊都会增长！');
+  $('cuteLiveStart').textContent='▶ '+T('Start song','开始演奏');
+  $('cuteLiveClose').textContent='✕ '+T('Close','关闭');
+  $('cuteLiveKeys').textContent=T(
+    'Keys D F J K (or ← ↓ ↑ →) · tap lanes on touch screens · Esc closes',
+    '按键 D F J K（或 ← ↓ ↑ →）· 触屏可点轨道 · Esc 关闭');
+  $('cutePhotoTitle').textContent=T('📷 Photo Mode','📷 照相模式');
+  $('cutePhotoSub').textContent=T(
+    'Pick a filter, tap the picture to place stickers, then snap it into your album.',
+    '选个滤镜，点画面贴贴纸，然后咔嚓存进相册。');
+  $('cuteCaption').placeholder=
+    T('Write a caption…','写一句照片说明…');
+  $('cuteSnapBtn').textContent='📸 '+T('Snap & save','拍照保存');
+  $('cuteRetakeBtn').textContent='↻ '+T('Retake','重拍');
+  $('cutePhotoClose').textContent='✕ '+T('Close','关闭');
+  $('cutePhotoKeys').textContent=T(
+    'Album lives in the Bonds panel (K) · Esc closes',
+    '相册在羁绊面板里（K）· Esc 关闭');
+  $('cuteBondTitle').textContent=T('💗 Club Bonds','💗 轻音部羁绊');
+  $('cuteBondSub').textContent=T(
+    'Gifts, live shows and photos all bring the club closer.',
+    '送礼、演奏、拍照都能让大家更亲近。');
+  $('cuteTabBond').textContent='💗 '+T('Bonds','羁绊');
+  $('cuteTabAlbum').textContent='🖼️ '+T('Album','相册')+
+    (cute.album.length?' ('+cute.album.length+')':'');
+  $('cuteTabAch').textContent='🏆 '+T('Achievements','成就');
+  $('cuteBondClose').textContent='✕ '+T('Close','关闭');
+  const info=CUTE_SEASON_INFO[cute.season];
+  $('cuteSeasonChip').textContent=
+    info.icon+' '+T(info.name[0],info.name[1])+' · Y';
+  if(cuteOpenId==='cuteLive')cuteRenderSongs();
+  if(cuteOpenId==='cutePhoto'){cuteRenderPhotoTools();cutePhotoDraw()}
+  if(cuteOpenId==='cuteBond')cuteRenderBondTab();
+}
+$('cuteLiveBtn').onclick=()=>{if(started)cuteLiveOpen()};
+$('cutePhotoBtn').onclick=()=>{if(started)cutePhotoOpen()};
+$('cuteBondBtn').onclick=()=>{if(started)cuteBondOpen()};
+$('cuteSeasonBtn').onclick=()=>{if(started)cuteCycleSeason()};
+$('cuteLiveStart').onclick=cuteLiveStart;
+$('cuteLiveClose').onclick=()=>cuteCloseAll(false);
+$('cutePhotoClose').onclick=()=>cuteCloseAll(false);
+$('cuteBondClose').onclick=()=>cuteCloseAll(false);
+$('cuteSnapBtn').onclick=cuteSnap;
+$('cuteRetakeBtn').onclick=cutePhotoCapture;
+$('cuteCaption').addEventListener('input',cutePhotoDraw);
+$('cuteTabBond').onclick=()=>{cuteTab='bond';cuteRenderBondTab()};
+$('cuteTabAlbum').onclick=()=>{cuteTab='album';cuteRenderBondTab()};
+$('cuteTabAch').onclick=()=>{cuteTab='ach';cuteRenderBondTab()};
+for(const id of['cuteLive','cutePhoto','cuteBond'])
+  $(id).addEventListener('mousedown',e=>{
+    if(e.target===$(id))cuteCloseAll(false);
+  });
+$('cuteLiveCv').addEventListener('pointerdown',e=>{
+  if(!cuteLive.playing)return;
+  const r=e.target.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*860;
+  const lane=cuteClamp(Math.floor((x-(430-184))/92),0,3);
+  cuteJudge(lane);
+});
+$('cutePhotoCv').addEventListener('pointerdown',e=>{
+  const r=e.target.getBoundingClientRect();
+  cutePhoto.stickers.push({
+    emoji:cutePhoto.brush,
+    x:(e.clientX-r.left)/r.width*800,
+    y:(e.clientY-r.top)/r.height*500,
+    size:38+Math.random()*26,
+    rot:(Math.random()-.5)*.5
+  });
+  if(cutePhoto.stickers.length>40)cutePhoto.stickers.shift();
+  cutePhotoDraw();
+});
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(e.target&&e.target.id==='cuteCaption'){
+    e.stopPropagation();
+    if(e.key==='Escape')e.target.blur();
+    return;
+  }
+  if(cuteOpenId){
+    if(e.key==='Escape'){
+      e.preventDefault();e.stopPropagation();
+      cuteCloseAll(false);
+      return;
+    }
+    if(cuteOpenId==='cuteLive'){
+      const arrowLane={'arrowleft':0,'arrowdown':1,'arrowup':2,'arrowright':3};
+      const lane=CUTE_LANES.findIndex(l=>l.key===k);
+      if(lane>=0||k in arrowLane){
+        e.preventDefault();e.stopPropagation();
+        if(!e.repeat)cuteJudge(lane>=0?lane:arrowLane[k]);
+        return;
+      }
+      if(k===' '||k==='enter'){
+        e.preventDefault();e.stopPropagation();
+        if(!cuteLive.playing)cuteLiveStart();
+        return;
+      }
+      /* keep game hotkeys (F save, J attack…) out of the concert */
+      e.stopPropagation();
+      return;
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(typeof started==='undefined'||!started||paused)return;
+  if(k==='l')cuteLiveOpen();
+  else if(k==='c')cutePhotoOpen();
+  else if(k==='k')cuteBondOpen();
+  else if(k==='y')cuteCycleSeason();
+},true);
+setInterval(()=>{
+  if(lang!==cuteLastLang)cuteRefreshLabels();
+},700);
+cuteApplySeason(false);
+cuteRefreshLabels();
+requestAnimationFrame(cuteDrawParts);
+window.__cute={cute,cuteLive,cuteLiveStart,cuteJudge,cutePhotoOpen,
+  cuteSnap,cuteBondOpen,cuteCycleSeason,cuteCloseAll,cuteGift};
 </script>
 </body>
 </html>
