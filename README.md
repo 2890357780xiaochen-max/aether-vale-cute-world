@@ -1,8 +1,14 @@
-# Aether Vale: 5 Girls, 6 Chapters, One Open World
+# Aether Vale — 4800×3600 Open World: 5 Heroines, 7 Biomes, 3 Vehicles
 
-**5 playable girls · 6 story chapters · 3 vehicles · 8 landmarks ·
-7 biomes · 12 crystals · 1 boss · tea parties + live shows ·
-8 passport stamps · one HTML file, zero network requests.**
+**Sail the lake, drive the golden route, ride a balloon to the Sky Shrine — then parade all five girls through town in a Grand Concert Tour.**
+
+- **Explore:** 4800×3600 seamless valley · 7 biomes · 8 landmarks · 12 crystals · 8 passport stamps
+- **Fight:** 21 monsters · sword combos, charged strikes, dodge rolls · two-phase boss Gorath
+- **Live:** 6 story chapters · tea parties · rhythm live shows · 18 recipes · 24 constellations · daily quests
+- **Play as** Yui, Mio, Ritsu, Mugi or Azusa — five chibi musicians, switchable mid-journey, all five on parade together (Z)
+- **One HTML file.** Zero downloads, zero network requests, full English/Chinese, autosave. Open `game/index.html` and play.
+
+First minute: pick a heroine, meet Elder Mira at the fountain, then follow the golden route. Press **Z** any time for the Grand Concert Tour, **X** for showcase mode.
 
 [![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/2890357780xiaochen-max/aether-vale-cute-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
@@ -35,6 +41,7 @@ art, music, story and systems, ships as a single static file.
 - A daily quest board that pins fresh commissions every morning
 - Tea parties at landmarks, with cake, combos and calm
 - A Valley Passport: eight landmarks, eight stamps, one Grand Tour
+- A Grand Concert Tour (Z): all five heroines parade together — fireworks, confetti, beat-tap hype, landmark tour stops
 
 ## Meet the five
 
@@ -70,6 +77,8 @@ Move with WASD or the arrow keys. The rest fits on one hand:
 - U — club kitchen, pantry and recipe book
 - V — valley quest board with daily commissions
 - O — Valley Passport with eight landmark stamps
+- Z — Grand Concert Tour: five-girl parade, tap J on the beat to build hype
+- X — showcase mode: hide every HUD panel for clean photos
 - Esc — close panels, or pause the journey
 
 Progress saves itself in the browser, so closing the tab is safe.
@@ -119,10 +128,10 @@ Perfect pours build combos, and three landmarks make a Tea Master.
 
 ## Screenshots
 
-1. `screenshots/01-character-select.jpg` — the five heroines
-2. `screenshots/02-emberbrook-town.jpg` — home, at golden hour
-3. `screenshots/03-boss-battle.jpg` — facing Gorath, phase two
-4. `screenshots/04-world-map.jpg` — the whole valley at a glance
+1. `screenshots/01-grand-concert-tour.jpg` — all five heroines on parade in Emberbrook Town
+2. `screenshots/02-balloon-open-world.jpg` — balloon over the lake, lighthouse and golden route
+3. `screenshots/03-boss-gorath.jpg` — Gorath phase two, molten core lit
+4. `screenshots/04-world-map.jpg` — 4800×3600, eight landmarks, one golden route
 
 ## Running the hand-in
 

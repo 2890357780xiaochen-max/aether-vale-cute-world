@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aether Vale: 5 Girls, 6 Chapters, One Open World</title>
+<title>Aether Vale — 4800×3600 Open World: 5 Heroines, 7 Biomes, 3 Vehicles</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:100%;height:100%;overflow:hidden;background:#10222e;
@@ -322,7 +322,7 @@
 <div id="start" class="overlay">
   <div class="card panel">
     <h1>AETHER VALE</h1>
-    <h2 id="startSub">5 GIRLS · 6 CHAPTERS · 3 VEHICLES · ONE OPEN WORLD</h2>
+    <h2 id="startSub">4800×3600 OPEN WORLD · 5 HEROINES · 7 BIOMES · 3 VEHICLES</h2>
     <p id="startIntro">Cross one seamless valley on foot, by roadster, sailboat and balloon — follow the golden route, gather the twelve Aether Crystals, and face Gorath, the stone guardian of the Sky Shrine.</p>
     <div class="chips"><span id="chip1">🌍 4800×3600 · 7 biomes · 8 landmarks</span>
       <span id="chip2">🚗 ⛵ 🎈 3 vehicles · 6-chapter quest</span>
@@ -340,6 +340,7 @@
       <span><b>M</b> world map</span><span><b>G</b> codex &amp; achievements</span>
       <span><b>R</b> route race</span><span><b>T</b> weather · <b>N</b> sound</span>
       <span><b>B</b> tea party at a landmark — sip as the note lands</span>
+      <span><b>Z</b> Grand Concert Tour — all five girls parade</span><span><b>X</b> showcase (hide HUD)</span>
     </div>
     <button class="bigBtn" id="playBtn">▶ &nbsp;Begin the Journey</button>
     <button class="ghostBtn" id="continueBtn" style="display:none">↻ Continue saved journey</button>
@@ -776,8 +777,8 @@ function buildHeroCards(){
 }
 function applyLanguage(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  document.title=T('Aether Vale: 5 Girls, 6 Chapters, One Open World',
-    '以太谷：5 位少女 · 6 章主线 · 一整个开放世界');
+  document.title=T('Aether Vale — 4800×3600 Open World: 5 Heroines, 7 Biomes, 3 Vehicles',
+    '以太谷——4800×3600 开放世界：5 位女主 · 7 种地貌 · 3 种载具');
   document.querySelectorAll('[data-lang]').forEach(b=>
     b.classList.toggle('on',b.dataset.lang===lang));
   $('hudName').textContent='🎀 '+T(heroDef().name+' the Wayfarer','旅人'+heroDef().nameZh);
@@ -794,7 +795,7 @@ function applyLanguage(){
   $('bossName').textContent=T('🗿 Gorath, Guardian of the Sky Shrine',
     '🗿 戈拉什 Gorath · 天空神社守卫');
   $('dlgNext').textContent=T('E / click — continue ▸','E / 点击 — 继续 ▸');
-  $('startSub').textContent=T('5 GIRLS · 6 CHAPTERS · 3 VEHICLES · ONE OPEN WORLD',
+  $('startSub').textContent=T('4800×3600 OPEN WORLD · 5 HEROINES · 7 BIOMES · 3 VEHICLES',
     '5 位少女 · 6 章主线 · 3 种载具 · 一整个开放世界');
   $('startIntro').textContent=T(
     'Cross one seamless valley on foot, by roadster, sailboat and balloon — '+
@@ -818,14 +819,16 @@ function applyLanguage(){
     '<span><b>E</b> talk / ride / open</span><span><b>Mouse</b> click far ground to walk</span>'+
     '<span><b>M</b> world map</span><span><b>G</b> codex &amp; achievements</span>'+
     '<span><b>R</b> route race</span><span><b>T</b> weather · <b>N</b> sound</span>'+
-    '<span><b>B</b> tea party at a landmark — sip as the note lands</span>',
+    '<span><b>B</b> tea party at a landmark — sip as the note lands</span>'+
+    '<span><b>Z</b> Grand Concert Tour — five-girl parade</span><span><b>X</b> showcase</span>',
     '<span><b>W A S D</b> 移动</span><span><b>Shift</b> 翻滚闪避</span>'+
     '<span><b>点击 / 空格 / J</b> 挥剑——按住蓄力，连按出连击</span>'+
     '<span><b>Q</b> 喝药水</span>'+
     '<span><b>E</b> 对话 / 乘坐 / 开箱</span><span><b>鼠标</b> 点击远处自动走过去</span>'+
     '<span><b>M</b> 世界地图</span><span><b>G</b> 图鉴与成就</span>'+
     '<span><b>R</b> 路线竞速</span><span><b>T</b> 天气 · <b>N</b> 声音</span>'+
-    '<span><b>B</b> 在地标开下午茶——音符落下时喝一口</span>');
+    '<span><b>B</b> 在地标开下午茶——音符落下时喝一口</span>'+
+    '<span><b>Z</b> 山谷大巡演——五人同行</span><span><b>X</b> 展示模式</span>');
   $('playBtn').innerHTML=T('▶ &nbsp;Begin the Journey','▶ &nbsp;开始旅程');
   $('continueBtn').textContent=T('↻ Continue saved journey','↻ 继续上次的旅程');
   $('bigmapTitle').textContent=T('🗺️ Map of Aether Vale — the Golden Route',
@@ -6109,6 +6112,288 @@ window.__hoshi={
 };
 window.__cute={cute,cuteLive,cuteLiveStart,cuteJudge,cutePhotoOpen,
   cuteSnap,cuteBondOpen,cuteCycleSeason,cuteCloseAll,cuteGift};
+/* ============================================================
+   VALLEY FESTIVAL — the Grand Concert Tour. Press Z anywhere:
+   the other four heroines run in and tour the valley with you
+   as a five-girl band. Fireworks, confetti and floating notes
+   follow the parade; tap J / Space on the beat ring to build
+   HYPE, visit landmarks mid-parade for tour stops, and finish
+   the 60-second show for coins scaled by your hype. Best hype
+   and completed tours persist. Press X for Showcase mode,
+   which hides every HUD panel for clean photos.
+   ============================================================ */
+const FEST_KEY='aether-vale-festival-v1';
+const festival={on:false,t:0,beat:0,hype:0,combo:0,bestCombo:0,
+  stops:new Set(),best:0,tours:0,trail:[],sparks:[],shells:[],
+  lastShell:0,judged:-1,flash:0,flashText:''};
+try{const s=JSON.parse(localStorage.getItem(FEST_KEY)||'{}');
+  festival.best=s.best||0;festival.tours=s.tours||0}catch(err){}
+function festivalSave(){try{localStorage.setItem(FEST_KEY,JSON.stringify(
+  {best:festival.best,tours:festival.tours}))}catch(err){}}
+const festCanvas=document.createElement('canvas');
+festCanvas.id='festivalLayer';
+festCanvas.style.cssText='position:fixed;inset:0;z-index:4;pointer-events:none';
+document.body.appendChild(festCanvas);
+const festChip=document.createElement('div');
+festChip.id='festivalChip';
+festChip.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);'
+  +'z-index:9;display:none;padding:10px 26px;border-radius:999px;text-align:center;'
+  +'background:linear-gradient(90deg,rgba(255,120,170,.92),rgba(255,170,80,.92),'
+  +'rgba(140,120,255,.92));color:#fff;font-weight:900;font-size:17px;'
+  +'letter-spacing:.6px;box-shadow:0 12px 34px rgba(255,120,170,.45);'
+  +'text-shadow:0 2px 6px rgba(90,20,60,.55);white-space:nowrap';
+document.body.appendChild(festChip);
+const FEST_COLOURS=['#ff8fb2','#ffd76a','#8fb4ff','#c39bff','#7fe0a8','#ffb35c'];
+function festivalStart(){
+  festival.on=true;festival.t=0;festival.hype=0;festival.combo=0;
+  festival.bestCombo=0;festival.stops=new Set();festival.trail=[];
+  festival.sparks=[];festival.shells=[];festival.judged=-1;
+  festChip.style.display='block';
+  if(typeof showToast==='function')showToast(T(
+    '🎆 GRAND CONCERT TOUR! All five girls on parade — tap J on the beat!',
+    '🎆 山谷大巡演开始！五人同行——跟着节拍按 J！'));
+  if(typeof AudioEngine!=='undefined'&&AudioEngine.tone){
+    [523,659,784,1047].forEach((f,i)=>AudioEngine.tone(f,.22,'triangle',.06,i*.11));}
+}
+function festivalEnd(reason){
+  if(!festival.on)return;
+  festival.on=false;festChip.style.display='none';
+  const hype=Math.round(festival.hype);
+  const coins=40+hype+festival.stops.size*35;
+  festival.tours++;festival.best=Math.max(festival.best,hype);festivalSave();
+  if(typeof player!=='undefined'){player.coins+=coins;
+    player.hp=Math.min(player.maxHp,player.hp+25);
+    if(typeof updateHUD==='function')updateHUD();}
+  if(typeof showToast==='function')showToast(T(
+    '🏆 Tour complete! Hype '+hype+' · '+festival.stops.size
+      +' stops · +'+coins+' coins (best hype '+festival.best+')',
+    '🏆 巡演完成！热度 '+hype+' · '+festival.stops.size
+      +' 站 · +'+coins+' 金币（最高热度 '+festival.best+'）'));
+  for(let i=0;i<5;i++)festivalShell(true);
+}
+function festivalShell(big){
+  const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.1+Math.random()*.3);
+  const col=FEST_COLOURS[Math.floor(Math.random()*FEST_COLOURS.length)];
+  const n=big?64:38;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.12;
+    const sp=(big?150:105)*(0.55+Math.random()*.7);
+    festival.shells.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-24,
+      life:1.15+Math.random()*.5,max:1.5,col,
+      size:2.2+Math.random()*2.6});}
+}
+function festivalJudge(){
+  if(!festival.on)return false;
+  const beatLen=.6,phase=(festival.t%beatLen)/beatLen;
+  const err=Math.min(phase,1-phase)*beatLen;
+  const beatIdx=Math.floor(festival.t/beatLen);
+  if(beatIdx===festival.judged)return true;
+  festival.judged=beatIdx;
+  let label,gain;
+  if(err<.09){label=T('PERFECT!','完美！');gain=9;festival.combo++}
+  else if(err<.17){label=T('GREAT!','太棒了！');gain=6;festival.combo++}
+  else if(err<.26){label=T('GOOD','不错');gain=3;festival.combo=0}
+  else{label=T('off-beat…','没踩上拍…');gain=1;festival.combo=0}
+  festival.bestCombo=Math.max(festival.bestCombo,festival.combo);
+  festival.hype+=gain+Math.min(8,festival.combo);
+  festival.flash=.55;festival.flashText=label;
+  for(let i=0;i<16;i++){const a=Math.random()*6.283,sp=50+Math.random()*130;
+    festival.sparks.push({x:innerWidth/2,y:innerHeight/2-70,
+      vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-70,life:.8,max:.8,
+      col:FEST_COLOURS[i%FEST_COLOURS.length],size:3+Math.random()*3,
+      shape:i%3?'star':'note'});}
+  if(festival.combo>0&&festival.combo%8===0)festivalShell(true);
+  if(typeof AudioEngine!=='undefined'&&AudioEngine.tone)
+    AudioEngine.tone(err<.09?1319:err<.17?1047:784,.16,'triangle',.05);
+  return true;
+}
+function festivalCompanions(){
+  return HEROES.filter(h=>h.id!==heroId);
+}
+function drawFestGirl(c,def,x,y,s,t,phase){
+  const bob=Math.abs(Math.sin(t*7+phase))*7*s;
+  const sway=Math.sin(t*3.5+phase)*.07;
+  c.save();c.translate(x,y-bob);c.rotate(sway);c.scale(s,s);
+  c.fillStyle='rgba(40,60,40,.28)';
+  c.beginPath();c.ellipse(0,34+bob/s,24,7,0,0,6.29);c.fill();
+  /* back hair */
+  c.fillStyle=def.hair;
+  c.beginPath();c.ellipse(0,-34,27,31,0,0,6.29);c.fill();
+  if(def.id==='mio'||def.id==='mugi'){
+    c.beginPath();c.ellipse(-24,-4,10,30,.12,0,6.29);c.fill();
+    c.beginPath();c.ellipse(24,-4,10,30,-.12,0,6.29);c.fill();}
+  if(def.id==='azusa'){[-30,30].forEach(o=>{
+    c.beginPath();c.ellipse(o,-16,10,26,o<0?.35:-.35,0,6.29);c.fill();});}
+  /* dress + apron */
+  c.fillStyle=def.outfit;
+  c.beginPath();c.moveTo(-15,-8);c.lineTo(15,-8);c.lineTo(24,28);
+  c.quadraticCurveTo(0,36,-24,28);c.closePath();c.fill();
+  c.fillStyle='rgba(255,255,255,.88)';
+  c.beginPath();c.moveTo(-9,-4);c.lineTo(9,-4);c.lineTo(13,22);
+  c.quadraticCurveTo(0,27,-13,22);c.closePath();c.fill();
+  /* arms up, dancing */
+  c.strokeStyle='#ffd9c2';c.lineCap='round';c.lineWidth=8;
+  const wave=Math.sin(t*7+phase)*7;
+  c.beginPath();c.moveTo(-13,0);c.lineTo(-27,-18+wave);c.stroke();
+  c.beginPath();c.moveTo(13,0);c.lineTo(27,-18-wave);c.stroke();
+  /* shoes */
+  c.fillStyle='#5a3a4a';
+  c.beginPath();c.ellipse(-10,34,8,5,0,0,6.29);c.fill();
+  c.beginPath();c.ellipse(10,34,8,5,0,0,6.29);c.fill();
+  /* face */
+  c.fillStyle='#ffe3cf';
+  c.beginPath();c.ellipse(0,-34,23,21,0,0,6.29);c.fill();
+  c.fillStyle=def.hair;
+  c.beginPath();c.ellipse(0,-47,24,13,0,Math.PI,6.29);c.fill();
+  for(let i=-2;i<=2;i++){c.beginPath();
+    c.ellipse(i*9,-42-Math.abs(i)*1.5,6.5,8,0,0,6.29);c.fill();}
+  /* accessory */
+  c.fillStyle=def.accent;
+  if(def.id==='ritsu'){c.fillRect(-22,-56,44,7);}
+  else if(def.id==='yui'){[-13,13].forEach(o=>c.fillRect(o-4,-52,8,5));}
+  else{[-17,17].forEach(o=>{c.beginPath();
+    c.ellipse(o,-50,7,4.6,o<0?-.6:.6,0,6.29);c.fill();});}
+  /* happy closed eyes + cat mouth + blush */
+  c.strokeStyle='#3a2a30';c.lineWidth=2.6;
+  [-9,9].forEach(o=>{c.beginPath();c.arc(o,-33,4.6,3.35,6.05);c.stroke();});
+  c.lineWidth=2.2;c.beginPath();c.arc(-3,-24,3.4,.15,2.7);c.stroke();
+  c.beginPath();c.arc(3,-24,3.4,.45,2.99);c.stroke();
+  c.fillStyle='rgba(255,130,165,.55)';
+  [-15,15].forEach(o=>{c.beginPath();c.ellipse(o,-27,5.4,3.4,0,0,6.29);c.fill();});
+  /* instrument badge */
+  c.font='19px serif';c.textAlign='center';
+  c.fillText(def.icon,0,17);
+  c.restore();
+  /* name plate */
+  c.save();c.font='900 '+(13*s)+'px sans-serif';c.textAlign='center';
+  const label=lang==='zh'?def.nameZh:def.name;
+  const w=c.measureText(label).width+18*s;
+  c.fillStyle='rgba(16,32,48,.78)';
+  c.beginPath();c.roundRect(x-w/2,y-88*s-bob,w,20*s,10*s);c.fill();
+  c.fillStyle=def.accent;c.fillText(label,x,y-74*s-bob);
+  c.restore();
+}
+let festLast=performance.now();
+function festivalFrame(now){
+  requestAnimationFrame(festivalFrame);
+  const dt=Math.min(.05,(now-festLast)/1000);festLast=now;
+  const c=festCanvas.getContext('2d');
+  if(festCanvas.width!==innerWidth||festCanvas.height!==innerHeight){
+    festCanvas.width=innerWidth;festCanvas.height=innerHeight;}
+  c.clearRect(0,0,innerWidth,innerHeight);
+  const t=now/1000;
+  /* fireworks keep flying after the finale */
+  for(let i=festival.shells.length-1;i>=0;i--){const p=festival.shells[i];
+    p.life-=dt;if(p.life<=0){festival.shells.splice(i,1);continue}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=150*dt;p.vx*=.985;
+    c.globalAlpha=Math.max(0,p.life/p.max);
+    c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.size,0,6.29);c.fill();}
+  c.globalAlpha=1;
+  if(!festival.on||typeof started==='undefined'||!started)return;
+  festival.t+=dt;
+  if(festival.t>=60){festivalEnd('time');return}
+  /* record the leader's trail; companions follow in formation */
+  festival.trail.unshift({x:player.x,y:player.y});
+  if(festival.trail.length>420)festival.trail.pop();
+  const toScreen=(wx,wy)=>({x:innerWidth/2+(wx-cam.x)*zoom,
+    y:innerHeight/2+(wy-cam.y)*zoom});
+  const girls=festivalCompanions();
+  const offsets=[[-86,26],[86,26],[-150,74],[150,74]];
+  girls.forEach((def,i)=>{
+    const back=Math.min(festival.trail.length-1,26+i*22);
+    const anchor=festival.trail[back]||player;
+    const wx=anchor.x+offsets[i][0],wy=anchor.y+offsets[i][1];
+    const p=toScreen(wx,wy);
+    if(p.x>-140&&p.x<innerWidth+140&&p.y>-160&&p.y<innerHeight+120)
+      drawFestGirl(c,def,p.x,p.y,1.12*zoom,t,i*1.7);
+  });
+  /* confetti + notes raining over the parade */
+  if(Math.random()<.75)festival.sparks.push({
+    x:innerWidth/2+(Math.random()-.5)*innerWidth*.82,y:-16,
+    vx:(Math.random()-.5)*36,vy:56+Math.random()*70,
+    life:2.6,max:2.6,col:FEST_COLOURS[Math.floor(Math.random()*6)],
+    size:3+Math.random()*3.4,shape:Math.random()<.3?'note':'rect',
+    rot:Math.random()*6.28});
+  for(let i=festival.sparks.length-1;i>=0;i--){const p=festival.sparks[i];
+    p.life-=dt;if(p.life<=0||p.y>innerHeight+24){
+      festival.sparks.splice(i,1);continue}
+    p.x+=p.vx*dt+Math.sin(t*3+p.y*.02)*22*dt;p.y+=p.vy*dt;
+    c.save();c.globalAlpha=Math.min(1,p.life/.7);c.translate(p.x,p.y);
+    c.rotate((p.rot||0)+t*2.4);c.fillStyle=p.col;
+    if(p.shape==='note'){c.font='900 17px serif';c.textAlign='center';
+      c.fillText('♪',0,6);}
+    else if(p.shape==='star'){c.beginPath();
+      for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?p.size*.4:p.size*1.5;
+        k?c.lineTo(Math.cos(a)*r,Math.sin(a)*r)
+         :c.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
+      c.closePath();c.fill();}
+    else c.fillRect(-p.size,-p.size*.55,p.size*2,p.size*1.1);
+    c.restore();}
+  c.globalAlpha=1;
+  /* beat ring around the leader */
+  const beatLen=.6,phase=(festival.t%beatLen)/beatLen;
+  const ringR=118-(118-52)*phase;
+  c.save();c.strokeStyle='rgba(255,215,106,'+(0.25+phase*.7)+')';
+  c.lineWidth=3+phase*4;c.beginPath();
+  c.ellipse(innerWidth/2,innerHeight/2-52,ringR,ringR*.78,0,0,6.29);
+  c.stroke();c.restore();
+  if(festival.flash>0){festival.flash-=dt;
+    c.save();c.font='900 40px sans-serif';c.textAlign='center';
+    c.globalAlpha=Math.min(1,festival.flash*2.4);
+    c.lineWidth=7;c.strokeStyle='rgba(90,20,60,.75)';
+    c.strokeText(festival.flashText,innerWidth/2,innerHeight/2-168);
+    c.fillStyle='#ffe9a8';
+    c.fillText(festival.flashText,innerWidth/2,innerHeight/2-168);
+    c.restore();}
+  /* tour stops: landmarks visited mid-parade */
+  if(typeof LANDMARKS!=='undefined')for(const lm of LANDMARKS){
+    if(!festival.stops.has(lm.name)
+       &&Math.hypot(player.x-lm.x,player.y-lm.y)<330){
+      festival.stops.add(lm.name);festival.hype+=12;festivalShell(true);
+      if(typeof showToast==='function')showToast(T(
+        '🎪 Tour stop: '+lm.name+' ('+festival.stops.size+' stops, +12 hype)',
+        '🎪 巡演站点：'+lm.nameZh+'（第 '+festival.stops.size+' 站，热度+12）'));}}
+  if(t-festival.lastShell>2.6){festival.lastShell=t;festivalShell(false)}
+  const left=Math.max(0,Math.ceil(60-festival.t));
+  festChip.textContent=T(
+    '★ GRAND CONCERT TOUR · hype '+Math.round(festival.hype)
+      +' · combo ×'+festival.combo+' · stops '+festival.stops.size
+      +' · '+left+'s — J on the beat!',
+    '★ 山谷大巡演 · 热度 '+Math.round(festival.hype)
+      +' · 连击 ×'+festival.combo+' · 站点 '+festival.stops.size
+      +' · 剩 '+left+' 秒——踩拍按 J！');
+}
+requestAnimationFrame(festivalFrame);
+/* Showcase mode: hide every HUD panel for clean photos (X). */
+let showcase=false;
+function showcaseToggle(force){
+  showcase=typeof force==='boolean'?force:!showcase;
+  document.body.classList.toggle('showcase-mode',showcase);
+  if(typeof showToast==='function'&&!showcase)showToast(T(
+    'Showcase off — HUD back','展示模式关闭——界面恢复'));
+  return showcase;
+}
+const festStyle=document.createElement('style');
+festStyle.textContent=
+  'body.showcase-mode #hud,body.showcase-mode #quest,'
+  +'body.showcase-mode #clock,body.showcase-mode #minimapWrap,'
+  +'body.showcase-mode #controls,body.showcase-mode #hint,'
+  +'body.showcase-mode #atkChip,body.showcase-mode #toast,'
+  +'body.showcase-mode #cuteSeasonChip,body.showcase-mode #achToast,body.showcase-mode #cuteDock'
+  +'{display:none!important}';
+document.head.appendChild(festStyle);
+addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  if(typeof started==='undefined'||!started||e.repeat)return;
+  if(k==='z'){e.stopPropagation();
+    festival.on?festivalEnd('early'):festivalStart();}
+  else if(k==='x'){e.stopPropagation();showcaseToggle();}
+  else if(festival.on&&(k==='j'||k===' ')){
+    /* let the beat judge share the key with the sword swing */
+    festivalJudge();}
+},true);
+window.__festival={festival,festivalStart,festivalEnd,festivalJudge,
+  festivalCompanions,showcaseToggle};
+
 </script>
 </body>
 </html>
