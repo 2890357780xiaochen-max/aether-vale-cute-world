@@ -1,4 +1,8 @@
-# Aether Vale — a tiny open world with a big heart
+# Aether Vale: 5 Girls, 6 Chapters, One Open World
+
+**5 playable girls · 6 story chapters · 3 vehicles · 8 landmarks ·
+7 biomes · 12 crystals · 1 boss · tea parties + live shows ·
+8 passport stamps · one HTML file, zero network requests.**
 
 [![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/2890357780xiaochen-max/aether-vale-cute-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
@@ -30,6 +34,7 @@ art, music, story and systems, ships as a single static file.
 - A club kitchen with eighteen recipes to master
 - A daily quest board that pins fresh commissions every morning
 - Tea parties at landmarks, with cake, combos and calm
+- A Valley Passport: eight landmarks, eight stamps, one Grand Tour
 
 ## Meet the five
 
@@ -64,6 +69,7 @@ Move with WASD or the arrow keys. The rest fits on one hand:
 - H — starlight observatory and constellation atlas
 - U — club kitchen, pantry and recipe book
 - V — valley quest board with daily commissions
+- O — Valley Passport with eight landmark stamps
 - Esc — close panels, or pause the journey
 
 Progress saves itself in the browser, so closing the tab is safe.

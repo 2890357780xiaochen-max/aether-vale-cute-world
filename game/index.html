@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aether Vale — Open World Explorer</title>
+<title>Aether Vale: 5 Girls, 6 Chapters, One Open World</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:100%;height:100%;overflow:hidden;background:#10222e;
@@ -129,8 +129,9 @@
     border-color:#ffe9a8;box-shadow:0 4px 14px rgba(255,157,92,.45)}
   /* ---- chibi heroine select (start + pause) ---- */
   #start .card{padding:20px 36px 22px;max-width:700px}
-  #start .card h1{font-size:44px}
-  #start .card h2{margin:4px 0 9px}
+  #start .card h1{font-size:38px}
+  #start .card h2{margin:4px 0 9px;font-size:16px;letter-spacing:2.2px;
+    white-space:nowrap;color:#ffd76a}
   #start .card p{font-size:14px}
   #start .chips{margin:10px 0 0}
   #start .keys{margin:11px auto 2px;font-size:12.5px;gap:5px 20px}
@@ -321,7 +322,7 @@
 <div id="start" class="overlay">
   <div class="card panel">
     <h1>AETHER VALE</h1>
-    <h2 id="startSub">Open World Explorer</h2>
+    <h2 id="startSub">5 GIRLS · 6 CHAPTERS · 3 VEHICLES · ONE OPEN WORLD</h2>
     <p id="startIntro">Cross one seamless valley on foot, by roadster, sailboat and balloon — follow the golden route, gather the twelve Aether Crystals, and face Gorath, the stone guardian of the Sky Shrine.</p>
     <div class="chips"><span id="chip1">🌍 4800×3600 · 7 biomes · 8 landmarks</span>
       <span id="chip2">🚗 ⛵ 🎈 3 vehicles · 6-chapter quest</span>
@@ -775,7 +776,8 @@ function buildHeroCards(){
 }
 function applyLanguage(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  document.title=T('Aether Vale — Open World Explorer','以太谷 Aether Vale — 开放世界探险');
+  document.title=T('Aether Vale: 5 Girls, 6 Chapters, One Open World',
+    '以太谷：5 位少女 · 6 章主线 · 一整个开放世界');
   document.querySelectorAll('[data-lang]').forEach(b=>
     b.classList.toggle('on',b.dataset.lang===lang));
   $('hudName').textContent='🎀 '+T(heroDef().name+' the Wayfarer','旅人'+heroDef().nameZh);
@@ -792,7 +794,8 @@ function applyLanguage(){
   $('bossName').textContent=T('🗿 Gorath, Guardian of the Sky Shrine',
     '🗿 戈拉什 Gorath · 天空神社守卫');
   $('dlgNext').textContent=T('E / click — continue ▸','E / 点击 — 继续 ▸');
-  $('startSub').textContent=T('Open World Explorer','开放世界探险');
+  $('startSub').textContent=T('5 GIRLS · 6 CHAPTERS · 3 VEHICLES · ONE OPEN WORLD',
+    '5 位少女 · 6 章主线 · 3 种载具 · 一整个开放世界');
   $('startIntro').textContent=T(
     'Cross one seamless valley on foot, by roadster, sailboat and balloon — '+
     'follow the golden route, gather the twelve Aether Crystals, and face '+
@@ -5953,6 +5956,151 @@ setInterval(()=>{
     });
   }
 },4000);
+/* ============================================================
+   VALLEY PASSPORT — stamp rally across the eight landmarks.
+   Press O anywhere: every landmark you have discovered earns a
+   coloured stamp in your passport book. Collect all eight for
+   the Grand Tour reward. Progress persists in localStorage and
+   syncs from the visited-landmark set, so old saves count too.
+   ============================================================ */
+const PASSPORT_KEY='aether-vale-passport-v1';
+const PASSPORT_STAMPS=[
+ {name:'Emberbrook Town',icon:'🏘️',colour:'#ff9a5c',motto:'Where every journey begins',mottoZh:'一切旅程的起点'},
+ {name:'Whisperwood',icon:'🌲',colour:'#57c96b',motto:'The pines hum old songs',mottoZh:'松林哼着古老的歌'},
+ {name:'Dragonspine Ridge',icon:'⛰️',colour:'#9aa7b8',motto:'Wind over the spine of the world',mottoZh:'风过世界之脊'},
+ {name:'Willow Harbor',icon:'⚓',colour:'#4db8e8',motto:'Sails up, kettle on',mottoZh:'扬帆，烧水，喝茶'},
+ {name:'Dawnlight Lighthouse',icon:'🗼',colour:'#ffd76a',motto:'First light, last fear',mottoZh:'第一缕光，最后的恐惧'},
+ {name:'Sky Shrine',icon:'⛩️',colour:'#ff6b8a',motto:'Face Gorath, ring the bell',mottoZh:'迎战戈拉什，敲响神社之钟'},
+ {name:'Frostveil Peaks',icon:'🏔️',colour:'#bfe9ff',motto:'Snow that sparkles like sugar',mottoZh:'如糖霜般闪光的雪'},
+ {name:'Saffron Dunes',icon:'🏜️',colour:'#f2b04d',motto:'Golden sand, hotter tea',mottoZh:'金色的沙，更热的茶'}];
+const passport={stamps:new Set(),claimed:false,open:false};
+try{
+  const saved=JSON.parse(localStorage.getItem(PASSPORT_KEY)||'{}');
+  (saved.stamps||[]).forEach(s=>passport.stamps.add(s));
+  passport.claimed=!!saved.claimed;
+}catch(err){/* fresh passport */}
+function passportSave(){
+  try{localStorage.setItem(PASSPORT_KEY,JSON.stringify({
+    stamps:[...passport.stamps],claimed:passport.claimed}))}catch(err){}
+}
+function passportSync(){
+  let fresh=0;
+  for(const stamp of PASSPORT_STAMPS){
+    if(typeof visited!=='undefined'&&visited.has(stamp.name)
+       &&!passport.stamps.has(stamp.name)){
+      passport.stamps.add(stamp.name);fresh++;
+    }
+  }
+  if(fresh>0){
+    passportSave();
+    if(typeof showToast==='function')showToast(T(
+      '✦ Passport stamped! '+passport.stamps.size+' / 8 landmarks (O)',
+      '✦ 护照盖章！已集 '+passport.stamps.size+' / 8 个地标（O）'));
+  }
+  return passport.stamps.size;
+}
+function passportReward(){
+  if(passport.claimed||passport.stamps.size<8)return false;
+  passport.claimed=true;passportSave();
+  if(typeof player!=='undefined'){player.coins+=500;
+    if(typeof updateHUD==='function')updateHUD();}
+  if(typeof showToast==='function')showToast(T(
+    '🏆 GRAND TOUR COMPLETE! All 8 stamps — +500 coins!',
+    '🏆 山谷大巡游完成！8 枚印章集齐——+500 金币！'));
+  return true;
+}
+function passportPanelHTML(){
+  passportSync();
+  const got=passport.stamps.size;
+  let h='<div class="ppHead"><h2>✦ '+T('VALLEY PASSPORT','山谷护照')+'</h2>'
+    +'<p>'+T('8 landmarks · 8 stamps · 1 Grand Tour',
+             '8 个地标 · 8 枚印章 · 1 次大巡游')+'</p>'
+    +'<div class="ppBar"><i style="width:'+(got/8*100)+'%"></i></div>'
+    +'<b>'+got+' / 8</b></div><div class="ppGrid">';
+  for(const stamp of PASSPORT_STAMPS){
+    const has=passport.stamps.has(stamp.name);
+    const lm=(typeof LANDMARKS!=='undefined')
+      ?LANDMARKS.find(l=>l.name===stamp.name):null;
+    const label=lm&&typeof lmName==='function'?lmName(lm):stamp.name;
+    h+='<div class="ppStamp'+(has?' got':'')+'" style="--c:'+stamp.colour+'">'
+      +'<div class="ppIcon">'+(has?stamp.icon:'？')+'</div>'
+      +'<div class="ppName">'+label+'</div>'
+      +'<div class="ppMotto">'+(has?T(stamp.motto,stamp.mottoZh)
+        :T('Undiscovered — follow the golden route','尚未发现——沿金色路线前行'))
+      +'</div>'+(has?'<div class="ppSeal">✓</div>':'')+'</div>';
+  }
+  h+='</div><p class="ppFoot">'+(got>=8
+    ?T('🏆 Grand Tour complete — the valley knows your name.',
+       '🏆 大巡游完成——整个山谷都记住了你的名字。')
+    :T('Visit a landmark to earn its stamp. Tea parties (B), live shows (L) '
+       +'and photos (C) make fine souvenirs.',
+       '到访地标即可盖章。下午茶（B）、Live 演奏（L）和照相（C）都是好纪念。'))
+    +'</p>';
+  return h;
+}
+function passportEnsurePanel(){
+  let el=document.getElementById('passportPanel');
+  if(el)return el;
+  const style=document.createElement('style');
+  style.textContent=
+    '#passportPanel{position:fixed;inset:0;z-index:60;display:none;'
+    +'align-items:center;justify-content:center;background:rgba(6,18,28,.55)}'
+    +'#passportPanel.open{display:flex}'
+    +'.ppCard{width:min(880px,94vw);max-height:92vh;overflow:auto;'
+    +'padding:22px 26px;border-radius:20px;color:#fff;'
+    +'background:linear-gradient(160deg,rgba(24,44,64,.96),rgba(12,26,40,.96));'
+    +'border:2px solid rgba(255,215,106,.55);box-shadow:0 24px 60px rgba(0,0,0,.5)}'
+    +'.ppHead{text-align:center}.ppHead h2{font-size:30px;letter-spacing:2px;'
+    +'color:#ffd76a;margin:0}.ppHead p{opacity:.9;margin:4px 0 10px;font-weight:700}'
+    +'.ppBar{height:12px;border-radius:7px;background:rgba(255,255,255,.16);'
+    +'overflow:hidden;margin:0 auto 6px;max-width:520px}'
+    +'.ppBar i{display:block;height:100%;border-radius:7px;'
+    +'background:linear-gradient(90deg,#ff9a5c,#ffd76a,#57c96b)}'
+    +'.ppGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}'
+    +'.ppStamp{position:relative;border:2px dashed rgba(255,255,255,.28);'
+    +'border-radius:14px;padding:14px 10px;text-align:center;opacity:.55}'
+    +'.ppStamp.got{opacity:1;border:2px solid var(--c);'
+    +'background:rgba(255,255,255,.06)}'
+    +'.ppIcon{font-size:38px}.ppName{font-weight:900;margin:6px 0 3px}'
+    +'.ppMotto{font-size:12px;opacity:.85;line-height:1.35}'
+    +'.ppSeal{position:absolute;top:8px;right:10px;width:26px;height:26px;'
+    +'border-radius:50%;background:var(--c);color:#14304a;font-weight:900;'
+    +'display:flex;align-items:center;justify-content:center;transform:rotate(-12deg)}'
+    +'.ppFoot{text-align:center;margin-top:14px;font-weight:700;color:#ffe9a8}';
+  document.head.appendChild(style);
+  el=document.createElement('div');
+  el.id='passportPanel';
+  el.innerHTML='<div class="ppCard" id="passportCard"></div>';
+  el.addEventListener('click',e=>{if(e.target===el)passportToggle(false)});
+  document.body.appendChild(el);
+  return el;
+}
+function passportToggle(force){
+  const el=passportEnsurePanel();
+  passport.open=(typeof force==='boolean')?force:!passport.open;
+  if(passport.open){
+    document.getElementById('passportCard').innerHTML=passportPanelHTML();
+    passportReward();
+    el.classList.add('open');
+    if(typeof paused!=='undefined')paused=true;
+  }else{
+    el.classList.remove('open');
+    if(typeof paused!=='undefined'&&typeof started!=='undefined'&&started)
+      paused=false;
+  }
+  return passport.open;
+}
+addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  if(k==='o'&&!e.repeat&&typeof started!=='undefined'&&started){
+    e.stopPropagation();passportToggle();
+  }else if(k==='escape'&&passport.open){
+    e.stopPropagation();passportToggle(false);
+  }
+},true);
+setInterval(()=>{if(typeof started!=='undefined'&&started)passportSync()},3000);
+window.__passport={passport,PASSPORT_STAMPS,passportSync,passportToggle,
+  passportPanelHTML,passportReward};
 window.__hoshi={
   hoshi,HOSHI_CONSTELLATIONS,HOSHI_RECIPES,HOSHI_QUEST_POOL,
   hoshiOpenPanel,hoshiClosePanels,hoshiObserve,hoshiWish,
