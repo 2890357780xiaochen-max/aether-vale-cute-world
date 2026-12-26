@@ -128,10 +128,10 @@ Perfect pours build combos, and three landmarks make a Tea Master.
 
 ## Screenshots
 
-1. `screenshots/01-character-select.jpg` — five playable heroines, one open world
-2. `screenshots/02-emberbrook-town.jpg` — Emberbrook Town, explore 7 biomes and 8 landmarks
-3. `screenshots/03-boss-battle.jpg` — face Gorath, boss of the Sky Shrine
-4. `screenshots/04-valley-passport.jpg` — collect all 8 Valley Passport stamps
+1. `screenshots/01-grand-concert-tour.jpg` — all five heroines on parade in the Grand Concert Tour
+2. `screenshots/02-balloon-open-world.jpg` — balloon over the lake, lighthouse and golden route, 7 biomes
+3. `screenshots/03-boss-gorath.jpg` — Gorath's molten-core second phase at the Sky Shrine
+4. `screenshots/04-world-map.jpg` — the full 4800×3600 world map, 8 landmarks, one golden route
 
 ## Running the hand-in
 
